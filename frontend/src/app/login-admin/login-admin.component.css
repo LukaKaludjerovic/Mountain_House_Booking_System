@@ -1,0 +1,24 @@
+#container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 50px;
+    row-gap: 20px;
+}
+
+.field {
+    display: flex;
+    width: 300px;
+}
+
+.spacer {
+    flex-grow: 1;
+}
+
+#error {
+    color: red;
+}
+
+input {
+    width: 144px;
+}

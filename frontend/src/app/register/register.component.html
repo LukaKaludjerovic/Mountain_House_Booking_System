@@ -1,0 +1,81 @@
+<div id="container">
+    <h1>Register</h1>
+
+    <div class="field">
+        Username:
+        <div class="spacer"></div>
+        <input type="text" name="username" [(ngModel)]="user.username">
+    </div>
+
+    <div class="field">
+        Password:
+        <div class="spacer"></div>
+        <input type="password" name="password" [(ngModel)]="user.password">
+    </div>
+
+    <div class="field">
+        First name:
+        <div class="spacer"></div>
+        <input type="text" name="firstName" [(ngModel)]="user.firstName">
+    </div>
+
+    <div class="field">
+        Last name:
+        <div class="spacer"></div>
+        <input type="text" name="lastName" [(ngModel)]="user.lastName">
+    </div>
+
+    <div class="field">
+        Gender:
+        <div class="spacer"></div>
+        <select name="gender" [(ngModel)]="user.gender">
+            <option value="M">Male</option>
+            <option value="F">Female</option>
+        </select>
+    </div>
+
+    <div class="field">
+        Type:
+        <div class="spacer"></div>
+        <select name="type" [(ngModel)]="user.type">
+            <option value="tourist">Tourist</option>
+            <option value="owner">Owner</option>
+        </select>
+    </div>
+
+    <div class="field">
+        Address:
+        <div class="spacer"></div>
+        <input type="text" name="address" [(ngModel)]="user.address">
+    </div>
+
+    <div class="field">
+        Phone number:
+        <div class="spacer"></div>
+        <input type="text" name="phone" [(ngModel)]="user.phone">
+    </div>
+
+    <div class="field">
+        Email:
+        <div class="spacer"></div>
+        <input type="text" name="email" [(ngModel)]="user.email">
+    </div>
+
+    <div class="field">
+        Credit card number:
+        <div class="spacer"></div>
+        <input type="text" name="creditCard" [(ngModel)]="user.creditCard">
+    </div>
+
+    <button (click)="register()">
+        Register
+    </button>
+
+    @if (errorMessage) {
+        <div id="error">
+            {{errorMessage}}
+        </div>
+    }
+
+    <h3>Already have an account? Log in <a routerLink="/login">here</a>.</h3>
+</div>

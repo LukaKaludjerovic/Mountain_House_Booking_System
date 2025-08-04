@@ -1,0 +1,27 @@
+<div id="container">
+    <h1>Admin log in</h1>
+
+    <div class="field">
+        Username: 
+        <div class="spacer"></div>
+        <input type="text" name="username" [(ngModel)]="user.username">
+    </div>
+
+    <div class="field">
+        Password:
+        <div class="spacer"></div> 
+        <input type="password" name="password" [(ngModel)]="user.password">
+    </div>
+
+    <button (click)="login()">
+        Log in
+    </button>
+
+    @if (errorMessage) {
+        <div id="error">
+            {{errorMessage}}
+        </div>
+    }
+
+    <h3>Not an admin? Log in as a regular user <a routerLink="/login">here</a>.</h3>
+</div>
