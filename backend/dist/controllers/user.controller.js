@@ -128,7 +128,8 @@ class UserController {
                     address: req.body.address,
                     email: req.body.email,
                     phone: req.body.phone,
-                    creditCard: req.body.creditCard
+                    creditCard: req.body.creditCard,
+                    profilePhoto: req.body.profilePhoto
                 }, { new: true });
                 if (!dbUser) {
                     return res.status(404).json({ error: "User not found" });

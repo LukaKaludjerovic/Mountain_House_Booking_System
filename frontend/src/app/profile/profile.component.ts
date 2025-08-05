@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
 import { User } from '../models/User';
 import { UserService } from '../services/user.service';
 import { FormsModule } from '@angular/forms';
@@ -11,6 +11,8 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './profile.component.css'
 })
 export class ProfileComponent implements OnInit{
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
   ngOnInit(): void {
     const username = localStorage.getItem("username") ?? "";
 
@@ -130,5 +132,44 @@ export class ProfileComponent implements OnInit{
     }
 
     return false;
+  }
+
+  triggerFileUpload(){
+    this.fileInput.nativeElement.click();
+  }
+
+  onFileSelected(event: any){
+    const file: File = event.target.files[0];
+
+    if(!file){
+      return;
+    }
+
+    if(file.type != "image/jpeg" && file.type != "image/png"){
+      this.errorMessage = "Profile picture must be in .jpg or .png format";
+      return;
+    }
+
+    const img = new Image();
+    const reader = new FileReader();
+
+    reader.onload = (e: any) => {
+      img.src = e.target.result;
+
+      img.onload = () => {
+        const width = img.width;
+        const height = img.height;
+
+        if(width < 100 || width > 300 || height < 100 || height > 300){
+          this.errorMessage = "Profile picture must be between 100x100 and 300x300 pixels";
+          return;
+        }
+
+        this.user.profilePhoto = e.target.result;
+        this.errorMessage = "";
+      };
+    };
+
+    reader.readAsDataURL(file);
   }
 }

@@ -131,7 +131,8 @@ export class UserController {
                     address: req.body.address,
                     email: req.body.email,
                     phone: req.body.phone,
-                    creditCard: req.body.creditCard
+                    creditCard: req.body.creditCard,
+                    profilePhoto: req.body.profilePhoto
                 },
                 {new: true}
             )

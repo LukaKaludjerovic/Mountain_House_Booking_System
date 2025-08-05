@@ -176,7 +176,7 @@ export class RegisterComponent implements OnInit{
   onFileSelected(event: any){
     const file: File = event.target.files[0];
 
-    if (!file){
+    if(!file){
       return;
     }
 
