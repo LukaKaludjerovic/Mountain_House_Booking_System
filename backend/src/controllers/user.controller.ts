@@ -21,7 +21,6 @@ export class UserController {
             if(user.state == "active"){
                 const safeUser = user.toObject();
                 delete safeUser.password;
-                delete safeUser.creditCard;
                 return res.json(safeUser);
             }
             else{
@@ -66,7 +65,6 @@ export class UserController {
             await newUser.save();
             const safeUser = newUser.toObject();
             delete safeUser.password;
-            delete safeUser.creditCard;
             return res.json(safeUser);
         } catch (error) {
             return res.status(500).json(error);
@@ -95,7 +93,6 @@ export class UserController {
             await user.save();
             const safeUser = user.toObject();
             delete safeUser.password;
-            delete safeUser.creditCard;
             return res.json(safeUser);
         } catch (error) {
             return res.status(500).json(error);

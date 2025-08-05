@@ -32,7 +32,6 @@ class UserController {
                 if (user.state == "active") {
                     const safeUser = user.toObject();
                     delete safeUser.password;
-                    delete safeUser.creditCard;
                     return res.json(safeUser);
                 }
                 else {
@@ -72,7 +71,6 @@ class UserController {
                 yield newUser.save();
                 const safeUser = newUser.toObject();
                 delete safeUser.password;
-                delete safeUser.creditCard;
                 return res.json(safeUser);
             }
             catch (error) {
@@ -97,7 +95,6 @@ class UserController {
                 yield user.save();
                 const safeUser = user.toObject();
                 delete safeUser.password;
-                delete safeUser.creditCard;
                 return res.json(safeUser);
             }
             catch (error) {

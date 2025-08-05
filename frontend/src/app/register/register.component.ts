@@ -13,7 +13,7 @@ import { UserService } from '../services/user.service';
 })
 export class RegisterComponent implements OnInit{
   ngOnInit(): void {
-    localStorage.removeItem("user");
+    localStorage.removeItem("username");
   }
 
   private userService = inject(UserService);
