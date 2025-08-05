@@ -73,6 +73,12 @@
         <input type="text" name="creditCard" [(ngModel)]="user.creditCard">
     </div>
 
+    <div class="field">
+        Profile photo:
+        <div class="spacer"></div>
+        <input type="file" name="profilePhoto" accept="image/jpeg image/png" (change)="onFileSelected($event)">
+    </div>
+
     <button (click)="register()">
         Register
     </button>

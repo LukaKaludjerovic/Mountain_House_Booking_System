@@ -1,6 +1,16 @@
 <div id="profile-container">
     <h1>Hello {{user.username}}!</h1>
 
+
+    <div id="profile-photo">
+        @if (user.profilePhoto) {
+            <img [src]="user.profilePhoto">
+        }
+        @else {
+            <img src="default-avatar.jpg">
+        }
+    </div>
+
     <div class="field">
         First name:
         <div class="spacer"></div>

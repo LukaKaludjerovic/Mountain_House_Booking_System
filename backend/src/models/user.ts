@@ -12,7 +12,7 @@ const User = new Schema({
     address: {type: String},
     phone: {type: String},
     email: {type: String},
-    //profilePhoto
+    profilePhoto: {type: String},
     creditCard: {type: String},
     state: {type: String}
 }, {versionKey: false});

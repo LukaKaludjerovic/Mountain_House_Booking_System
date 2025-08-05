@@ -58,6 +58,7 @@ export class UserController {
                 address: req.body.address,
                 phone: req.body.phone,
                 email: req.body.email,
+                profilePhoto: req.body.profilePhoto,
                 creditCard: req.body.creditCard,
                 state: req.body.state
             });

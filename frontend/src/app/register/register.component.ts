@@ -27,11 +27,15 @@ export class RegisterComponent implements OnInit{
     if(!this.validateFields()){
       return;
     }
+
+    if(this.user.profilePhoto == "" && !confirm("You will be assigned a default profile photo. Are you sure?")){
+      return;
+    }
     
     this.userService.register(this.user).subscribe({
       next: () => {
         alert("Request has been successfully sent and is awaiting approval");
-        this.router.navigate(["login"]);
+        this.router.navigate(["/login"]);
       },
       error: error => {
         if(error.status == 403){
@@ -167,5 +171,40 @@ export class RegisterComponent implements OnInit{
     }
 
     return false;
+  }
+
+  onFileSelected(event: any){
+    const file: File = event.target.files[0];
+
+    if (!file){
+      return;
+    }
+
+    if(file.type != "image/jpeg" && file.type != "image/png"){
+      this.errorMessage = "Profile picture must be in .jpg or .png format";
+      return;
+    }
+
+    const img = new Image();
+    const reader = new FileReader();
+
+    reader.onload = (e: any) => {
+      img.src = e.target.result;
+
+      img.onload = () => {
+        const width = img.width;
+        const height = img.height;
+
+        if(width < 100 || width > 300 || height < 100 || height > 300){
+          this.errorMessage = "Profile picture must be between 100x100 and 300x300 pixels";
+          return;
+        }
+
+        this.user.profilePhoto = e.target.result;
+        this.errorMessage = "";
+      };
+    };
+
+    reader.readAsDataURL(file);
   }
 }

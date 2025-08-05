@@ -8,7 +8,7 @@ export class User {
     address: string = "";
     phone: string = "";
     email: string = "";
-    //profilePhoto
+    profilePhoto: string = "";
     creditCard: string = "";
     state: string = "";
 };
