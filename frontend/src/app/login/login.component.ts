@@ -35,7 +35,7 @@ export class LoginComponent implements OnInit{
           return;
         }
 
-        localStorage.setItem("user", user.username);
+        localStorage.setItem("user", JSON.stringify(user));
         this.router.navigate([user.type]);
       },
       error: error => {

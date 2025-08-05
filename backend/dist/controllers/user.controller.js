@@ -1,31 +1,85 @@
 "use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UserController = void 0;
 const user_1 = __importDefault(require("../models/user"));
+const bcrypt_1 = __importDefault(require("bcrypt"));
 class UserController {
     constructor() {
-        this.login = (req, res) => {
+        this.login = (req, res) => __awaiter(this, void 0, void 0, function* () {
             let username = req.body.username;
             let password = req.body.password;
-            user_1.default.findOne({ "username": username, "password": password })
-                .then(user => {
-                if (user) {
-                    if (user.state == "active") {
-                        res.json(user);
-                    }
-                    else {
-                        res.status(401).json({ "error": "This account is pending approval" });
-                    }
+            try {
+                const user = yield user_1.default.findOne({ "username": username });
+                if (!user || !user.password) {
+                    return res.status(401).json({ "error": "Wrong username or password" });
+                }
+                const passwordMatch = yield bcrypt_1.default.compare(password, user.password);
+                if (!passwordMatch) {
+                    return res.status(401).json({ error: "Wrong username or password" });
+                }
+                if (user.state == "active") {
+                    const safeUser = user.toObject();
+                    delete safeUser.password;
+                    delete safeUser.creditCard;
+                    return res.json(safeUser);
                 }
                 else {
-                    res.status(401).json({ "error": "Wrong username or password" });
+                    return res.status(401).json({ "error": "This account is pending approval" });
                 }
-            })
-                .catch(error => res.status(500).json(error));
-        };
+            }
+            catch (error) {
+                return res.status(500).json(error);
+            }
+        });
+        this.register = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            let username = req.body.username;
+            let email = req.body.email;
+            try {
+                const existingUsername = yield user_1.default.findOne({ "username": username });
+                if (existingUsername) {
+                    return res.status(403).json({ "error": "Account with this username already exists" });
+                }
+                const existingEmail = yield user_1.default.findOne({ "email": email });
+                if (existingEmail) {
+                    return res.status(403).json({ "error": "Account with this email already exists" });
+                }
+                const hashedPassword = yield bcrypt_1.default.hash(req.body.password, 10);
+                let newUser = new user_1.default({
+                    username: req.body.username,
+                    password: hashedPassword,
+                    type: req.body.type,
+                    firstName: req.body.firstName,
+                    lastName: req.body.lastName,
+                    gender: req.body.gender,
+                    address: req.body.address,
+                    phone: req.body.phone,
+                    email: req.body.email,
+                    creditCard: req.body.creditCard,
+                    state: req.body.state
+                });
+                yield newUser.save();
+                const safeUser = newUser.toObject();
+                delete safeUser.password;
+                delete safeUser.creditCard;
+                return res.json(safeUser);
+            }
+            catch (error) {
+                return res.status(500).json(error);
+            }
+        });
     }
 }
 exports.UserController = UserController;
+;

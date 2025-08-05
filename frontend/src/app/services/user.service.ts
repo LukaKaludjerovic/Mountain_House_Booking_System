@@ -19,4 +19,10 @@ export class UserService {
 
     return this.http.post<User>(`${this.baseUrl}/login`, data);
   }
+
+  register(user: User){
+    user.state = "pending";
+
+    return this.http.post<User>(`${this.baseUrl}/register`, user);
+  }
 }
