@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-admin',
@@ -7,6 +8,15 @@ import { Component } from '@angular/core';
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css'
 })
-export class AdminComponent {
+export class AdminComponent implements OnInit{
+  ngOnInit(): void {
+    const username = localStorage.getItem("username");
+    const type = localStorage.getItem("type");
 
+    if(!username || !type || type != "admin"){
+      this.router.navigate(["/login"]);
+    }
+  }
+
+  private router = inject(Router);
 }

@@ -14,6 +14,7 @@ import { Router, RouterLink } from '@angular/router';
 export class LoginComponent implements OnInit{
   ngOnInit(): void {
     localStorage.removeItem("username");
+    localStorage.removeItem("type");
   }
 
   private userService = inject(UserService);
@@ -36,6 +37,7 @@ export class LoginComponent implements OnInit{
         }
 
         localStorage.setItem("username", user.username);
+        localStorage.setItem("type", user.type);
         this.router.navigate([user.type]);
       },
       error: error => {
@@ -44,5 +46,13 @@ export class LoginComponent implements OnInit{
         }
       }
     })
-  }
+  };
+
+  home(){
+    this.router.navigate(["/"]);
+  };
+
+  changePassword(){
+    this.router.navigate(["/change-password"]);
+  };
 }

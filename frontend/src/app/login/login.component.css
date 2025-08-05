@@ -21,6 +21,11 @@
     color: red;
 }
 
+#actions {
+    display: flex;
+    column-gap: 10px;
+}
+
 input {
     width: 144px;
 }

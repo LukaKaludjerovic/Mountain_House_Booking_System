@@ -11,7 +11,6 @@ import { UserService } from '../services/user.service';
   styleUrl: './change-password.component.css'
 })
 export class ChangePasswordComponent {
-
   private userService = inject(UserService);
   private router = inject(Router);
 
@@ -56,6 +55,10 @@ export class ChangePasswordComponent {
         }
       }
     });
+  }
+
+  home(){
+    this.router.navigate(["/"]);
   }
 
   private validatePassword(){

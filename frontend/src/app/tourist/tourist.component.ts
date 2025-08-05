@@ -12,8 +12,9 @@ import { Router } from '@angular/router';
 export class TouristComponent implements OnInit{
   ngOnInit(): void {
     const username = localStorage.getItem("username");
+    const type = localStorage.getItem("type");
 
-    if(!username){
+    if(!username || !type || type != "tourist"){
       this.router.navigate(["/login"]);
     }
   }

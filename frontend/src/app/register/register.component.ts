@@ -14,6 +14,7 @@ import { UserService } from '../services/user.service';
 export class RegisterComponent implements OnInit{
   ngOnInit(): void {
     localStorage.removeItem("username");
+    localStorage.removeItem("type");
   }
 
   private userService = inject(UserService);
@@ -38,6 +39,10 @@ export class RegisterComponent implements OnInit{
         }
       }
     });
+  };
+
+  home(){
+    this.router.navigate(["/"]);
   }
 
   getCardIcon(){

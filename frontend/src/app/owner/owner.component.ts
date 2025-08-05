@@ -12,8 +12,9 @@ import { ProfileComponent } from "../profile/profile.component";
 export class OwnerComponent implements OnInit{
   ngOnInit(): void {
     const username = localStorage.getItem("username");
+    const type = localStorage.getItem("type");
 
-    if(!username){
+    if(!username || !type || type != "owner"){
       this.router.navigate(["/login"]);
     }
   }

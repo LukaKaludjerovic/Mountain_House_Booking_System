@@ -13,36 +13,38 @@ import { FormsModule } from '@angular/forms';
 })
 export class LoginAdminComponent implements OnInit{
   ngOnInit(): void {
-      localStorage.removeItem("username");
+    localStorage.removeItem("username");
+    localStorage.removeItem("type");
+  }
+
+  private userService = inject(UserService);
+  private router = inject(Router);
+
+  user: User = new User();
+  errorMessage: string = "";
+
+  login() {
+    if (this.user.username == "" || this.user.password == ""){
+      this.errorMessage = "Username and password are required";
+      return;
     }
-  
-    private userService = inject(UserService);
-    private router = inject(Router);
-  
-    user: User = new User();
-    errorMessage: string = "";
-  
-    login() {
-      if (this.user.username == "" || this.user.password == ""){
-        this.errorMessage = "Username and password are required";
-        return;
-      }
-      
-      this.userService.login(this.user.username, this.user.password).subscribe({
-        next: user => {
-          if(user.type != "admin"){
-            this.errorMessage = "Wrong username or password";
-            return;
-          }
-  
-          localStorage.setItem("username", user.username);
-          this.router.navigate([user.type]);
-        },
-        error: error => {
-          if(error.status == 401){
-            this.errorMessage = error.error.error;
-          }
+    
+    this.userService.login(this.user.username, this.user.password).subscribe({
+      next: user => {
+        if(user.type != "admin"){
+          this.errorMessage = "Wrong username or password";
+          return;
         }
-      })
-    }
+
+        localStorage.setItem("username", user.username);
+        localStorage.setItem("type", user.type);
+        this.router.navigate([user.type]);
+      },
+      error: error => {
+        if(error.status == 401){
+          this.errorMessage = error.error.error;
+        }
+      }
+    })
+  }
 }
