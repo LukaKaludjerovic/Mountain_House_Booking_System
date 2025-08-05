@@ -64,6 +64,12 @@
     <div class="field">
         Credit card number:
         <div class="spacer"></div>
+
+        @if (user.creditCard) {
+            <img height="20px" [src]="getCardIcon()">
+        }
+
+        <div class="spacer"></div>
         <input type="text" name="creditCard" [(ngModel)]="user.creditCard">
     </div>
 

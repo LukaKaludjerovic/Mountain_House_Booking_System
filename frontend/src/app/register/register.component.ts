@@ -40,6 +40,38 @@ export class RegisterComponent implements OnInit{
     });
   }
 
+  getCardIcon(){
+    if(!this.user.creditCard){
+      return null;
+    }
+
+    const prefixes = {
+      diners: [/^300/, /^301/, /^302/, /^303/, /^36/, /^38/],
+      mastercard: [/^51/, /^52/, /^53/, /^54/, /^55/],
+      visa: [/^4539/, /^4556/, /^4916/, /^4532/, /^4929/, /^4485/, /^4716/]
+    };
+
+    for(const pattern of prefixes.diners){
+      if(pattern.test(this.user.creditCard)){
+        return "diners.png";
+      }
+    }
+
+    for(const pattern of prefixes.mastercard){
+      if(pattern.test(this.user.creditCard)){
+        return "mastercard.png";
+      }
+    }
+
+    for(const pattern of prefixes.visa){
+      if(pattern.test(this.user.creditCard)){
+        return "visa.png";
+      }
+    }
+
+    return null;
+  }
+
   private validateFields() {
     if(this.user.username == "" 
       || this.user.password == "" 
@@ -50,12 +82,14 @@ export class RegisterComponent implements OnInit{
       || this.user.address == ""
       || this.user.phone == ""
       || this.user.email == ""
-      || this.user.creditCard == ""
     ){
       this.errorMessage = "All fields must be filled in";
       return false;
     }
     if(!this.validatePassword()){
+      return false;
+    }
+    if(!this.validateCreditCard()){
       return false;
     }
     return true;
@@ -88,5 +122,36 @@ export class RegisterComponent implements OnInit{
       return false;
     }
     return true;
+  }
+
+  private validateCreditCard(){
+    const prefixes = {
+      diners: [/^300/, /^301/, /^302/, /^303/, /^36/, /^38/],
+      mastercard: [/^51/, /^52/, /^53/, /^54/, /^55/],
+      visa: [/^4539/, /^4556/, /^4916/, /^4532/, /^4929/, /^4485/, /^4716/]
+    };
+
+    for(const pattern of prefixes.diners){
+      if(pattern.test(this.user.creditCard)){
+        this.errorMessage = "Diners card must have 15 digits";
+        return this.user.creditCard.length == 15;
+      }
+    }
+
+    for(const pattern of prefixes.mastercard){
+      if(pattern.test(this.user.creditCard)){
+        this.errorMessage = "Master card must have 16 digits";
+        return this.user.creditCard.length == 16;
+      }
+    }
+
+    for(const pattern of prefixes.visa){
+      if(pattern.test(this.user.creditCard)){
+        this.errorMessage = "Visa card must have 16 digits";
+        return this.user.creditCard.length == 16;
+      }
+    }
+
+    return false;
   }
 }
