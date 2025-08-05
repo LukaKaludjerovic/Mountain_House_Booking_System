@@ -79,6 +79,31 @@ class UserController {
                 return res.status(500).json(error);
             }
         });
+        this.changePassword = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            let username = req.body.username;
+            let oldPassword = req.body.oldPassword;
+            let newPassword = req.body.newPassword;
+            try {
+                const user = yield user_1.default.findOne({ "username": username });
+                if (!user || !user.password) {
+                    return res.status(401).json({ "error": "Wrong username or password" });
+                }
+                const passwordMatch = yield bcrypt_1.default.compare(oldPassword, user.password);
+                if (!passwordMatch) {
+                    return res.status(401).json({ error: "Wrong username or password" });
+                }
+                const hashedPassword = yield bcrypt_1.default.hash(newPassword, 10);
+                user.password = hashedPassword;
+                yield user.save();
+                const safeUser = user.toObject();
+                delete safeUser.password;
+                delete safeUser.creditCard;
+                return res.json(safeUser);
+            }
+            catch (error) {
+                return res.status(500).json(error);
+            }
+        });
     }
 }
 exports.UserController = UserController;

@@ -5,11 +5,13 @@ import { TouristComponent } from './tourist/tourist.component';
 import { OwnerComponent } from './owner/owner.component';
 import { AdminComponent } from './admin/admin.component';
 import { LoginAdminComponent } from './login-admin/login-admin.component';
+import { ChangePasswordComponent } from './change-password/change-password.component';
 
 export const routes: Routes = [
     {path: "login", component: LoginComponent},
     {path: "login-admin", component: LoginAdminComponent},
     {path: "register", component: RegisterComponent},
+    {path: "change-password", component: ChangePasswordComponent},
     {path: "tourist", component: TouristComponent},
     {path: "owner", component: OwnerComponent},
     {path: "admin", component: AdminComponent}

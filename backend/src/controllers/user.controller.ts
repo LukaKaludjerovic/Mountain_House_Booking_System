@@ -72,4 +72,33 @@ export class UserController {
             return res.status(500).json(error);
         }
     };
+
+    changePassword = async (req: express.Request, res: express.Response) => {
+        let username = req.body.username;
+        let oldPassword = req.body.oldPassword;
+        let newPassword = req.body.newPassword;
+
+        try {
+            const user = await User.findOne({"username": username});
+            if(!user || !user.password){
+                return res.status(401).json({"error": "Wrong username or password"});
+            }
+
+            const passwordMatch = await bcrypt.compare(oldPassword, user.password);
+            if(!passwordMatch){
+                return res.status(401).json({ error: "Wrong username or password" });
+            }
+
+            const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+            user.password = hashedPassword;
+            await user.save();
+            const safeUser = user.toObject();
+            delete safeUser.password;
+            delete safeUser.creditCard;
+            return res.json(safeUser);
+        } catch (error) {
+            return res.status(500).json(error);
+        }
+    };
 };

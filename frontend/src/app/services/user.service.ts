@@ -25,4 +25,14 @@ export class UserService {
 
     return this.http.post<User>(`${this.baseUrl}/register`, user);
   }
+
+  changePassword(username: string, oldPassword: string, newPassword: string){
+    const data = {
+      username: username, 
+      oldPassword: oldPassword, 
+      newPassword: newPassword
+    };
+
+    return this.http.put<User>(`${this.baseUrl}/change-password`, data);
+  }
 }
