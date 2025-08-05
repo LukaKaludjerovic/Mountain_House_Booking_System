@@ -24,5 +24,15 @@
     }
 
     <h4>Not an admin? Log in as a regular user <a routerLink="/login">here</a>.</h4>
-    <h4>Change your password <a routerLink="/change-password">here</a>.</h4>
+    
+    <div class="spacer"></div>
+
+    <div id="actions">
+        <button (click)="home()">
+            Home
+        </button>
+        <button (click)="changePassword()">
+            Change password
+        </button>
+    </div>
 </div>

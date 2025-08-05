@@ -47,4 +47,12 @@ export class LoginAdminComponent implements OnInit{
       }
     })
   }
+
+  home(){
+    this.router.navigate(["/"]);
+  };
+
+  changePassword(){
+    this.router.navigate(["/change-password"]);
+  };
 }

@@ -14,9 +14,21 @@ export class AdminComponent implements OnInit{
     const type = localStorage.getItem("type");
 
     if(!username || !type || type != "admin"){
-      this.router.navigate(["/login"]);
+      this.router.navigate(["/login-admin"]);
     }
   }
 
   private router = inject(Router);
+
+  logout(){
+    if(confirm("Are you sure you want to log out?")){
+      this.router.navigate(["/login-admin"]);
+    }
+  }
+
+  changePassword(){
+    if(confirm("Are you sure you want to change your password? You will be logged out.")){
+      this.router.navigate(["/change-password"]);
+    }
+  }
 }
