@@ -1,1 +1,47 @@
-<p>owner works!</p>
+<div id="container">
+    <div id="navbar">
+        <div class="navbar-option" [class]="{'selected': selectedTabIndex == 0}" (click)="changeTabIndex(0)">
+            Profile
+        </div>
+        <div class="navbar-option" [class]="{'selected': selectedTabIndex == 1}" (click)="changeTabIndex(1)">
+            Reservations
+        </div>
+        <div class="navbar-option" [class]="{'selected': selectedTabIndex == 2}" (click)="changeTabIndex(2)">
+            My Houses
+        </div>
+        <div class="navbar-option" [class]="{'selected': selectedTabIndex == 3}" (click)="changeTabIndex(3)">
+            Statistics
+        </div>
+    </div>
+
+    <hr>
+
+    @if (selectedTabIndex == 0) {
+        <app-profile />
+    }
+    
+    @if (selectedTabIndex == 1) {
+        RESERVATIONS PAGE
+    }
+
+    @if (selectedTabIndex == 2) {
+        MY HOUSES PAGE
+    }
+
+    @if (selectedTabIndex == 3) {
+        STATISTICS
+    }
+
+    <div id="spacer"></div>
+
+    <div id="actions">
+        <button (click)="logout()">
+            Log out
+        </button>
+
+        <button (click)="changePassword()">
+            Change password
+        </button>
+    </div>
+    
+</div>

@@ -1,12 +1,40 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { ProfileComponent } from "../profile/profile.component";
 
 @Component({
   selector: 'app-owner',
   standalone: true,
-  imports: [],
+  imports: [ProfileComponent],
   templateUrl: './owner.component.html',
   styleUrl: './owner.component.css'
 })
-export class OwnerComponent {
+export class OwnerComponent implements OnInit{
+  ngOnInit(): void {
+    const username = localStorage.getItem("username");
 
+    if(!username){
+      this.router.navigate(["/login"]);
+    }
+  }
+
+  private router = inject(Router);
+
+  selectedTabIndex: number = 0;
+
+  changeTabIndex(tabIndex: number){
+    this.selectedTabIndex = tabIndex;
+  }
+
+  logout(){
+    if(confirm("Are you sure you want to log out?")){
+      this.router.navigate(["/login"]);
+    }
+  }
+
+  changePassword(){
+    if(confirm("Are you sure you want to change your password? You will be logged out.")){
+      this.router.navigate(["/change-password"]);
+    }
+  }
 }
