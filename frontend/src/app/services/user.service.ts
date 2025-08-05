@@ -35,4 +35,12 @@ export class UserService {
 
     return this.http.put<User>(`${this.baseUrl}/change-password`, data);
   }
+
+  getUser(username: string){
+    return this.http.get<User>(`${this.baseUrl}/get-user/${username}`);
+  }
+
+  updateUser(user: User){
+    return this.http.put<User>(`${this.baseUrl}/update`, user);
+  }
 }

@@ -9,4 +9,6 @@ const UserRouter = express_1.default.Router();
 UserRouter.route("/login").post((req, res) => new user_controller_1.UserController().login(req, res));
 UserRouter.route("/register").post((req, res) => new user_controller_1.UserController().register(req, res));
 UserRouter.route("/change-password").put((req, res) => new user_controller_1.UserController().changePassword(req, res));
+UserRouter.route("/get-user/:username").get((req, res) => new user_controller_1.UserController().getUser(req, res));
+UserRouter.route("/update").put((req, res) => new user_controller_1.UserController().updateUser(req, res));
 exports.default = UserRouter;

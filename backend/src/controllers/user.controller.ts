@@ -4,18 +4,18 @@ import bcrypt from "bcrypt";
 
 export class UserController {
     login = async (req: express.Request, res: express.Response) => {
-        let username = req.body.username;
-        let password = req.body.password;
+        const username = req.body.username;
+        const password = req.body.password;
 
         try {
-            const user = await User.findOne({"username": username});
+            const user = await User.findOne({username: username});
             if(!user || !user.password){
-                return res.status(401).json({"error": "Wrong username or password"});
+                return res.status(401).json({error: "Wrong username or password"});
             }
 
             const passwordMatch = await bcrypt.compare(password, user.password);
             if(!passwordMatch){
-                return res.status(401).json({ error: "Wrong username or password" });
+                return res.status(401).json({error: "Wrong username or password"});
             }
 
             if(user.state == "active"){
@@ -24,7 +24,7 @@ export class UserController {
                 return res.json(safeUser);
             }
             else{
-                return res.status(401).json({"error": "This account is pending approval"});
+                return res.status(401).json({error: "This account is pending approval"});
             }
         } catch (error) {
             return res.status(500).json(error);
@@ -32,23 +32,23 @@ export class UserController {
     };
 
     register = async (req: express.Request, res: express.Response) => {
-        let username = req.body.username;
-        let email = req.body.email;
+        const username = req.body.username;
+        const email = req.body.email;
 
         try{
-            const existingUsername = await User.findOne({"username": username});
+            const existingUsername = await User.findOne({username: username});
             if(existingUsername){
-                return res.status(403).json({"error": "Account with this username already exists"});
+                return res.status(403).json({error: "Account with this username already exists"});
             }
             
-            const existingEmail = await User.findOne({"email": email});
+            const existingEmail = await User.findOne({email: email});
             if(existingEmail){
-                return res.status(403).json({"error": "Account with this email already exists"});
+                return res.status(403).json({error: "Account with this email already exists"});
             }
 
             const hashedPassword = await bcrypt.hash(req.body.password, 10);
             
-            let newUser = new User({
+            const newUser = new User({
                 username: req.body.username,
                 password: hashedPassword,
                 type: req.body.type,
@@ -72,19 +72,19 @@ export class UserController {
     };
 
     changePassword = async (req: express.Request, res: express.Response) => {
-        let username = req.body.username;
-        let oldPassword = req.body.oldPassword;
-        let newPassword = req.body.newPassword;
+        const username = req.body.username;
+        const oldPassword = req.body.oldPassword;
+        const newPassword = req.body.newPassword;
 
         try {
-            const user = await User.findOne({"username": username});
+            const user = await User.findOne({username: username});
             if(!user || !user.password){
-                return res.status(401).json({"error": "Wrong username or password"});
+                return res.status(401).json({error: "Wrong username or password"});
             }
 
             const passwordMatch = await bcrypt.compare(oldPassword, user.password);
             if(!passwordMatch){
-                return res.status(401).json({ error: "Wrong username or password" });
+                return res.status(401).json({error: "Wrong username or password"});
             }
 
             const hashedPassword = await bcrypt.hash(newPassword, 10);
@@ -92,6 +92,53 @@ export class UserController {
             user.password = hashedPassword;
             await user.save();
             const safeUser = user.toObject();
+            delete safeUser.password;
+            return res.json(safeUser);
+        } catch (error) {
+            return res.status(500).json(error);
+        }
+    };
+
+    getUser = async (req: express.Request, res: express.Response) => {
+        const username = req.params.username;
+
+        try {
+            const user = await User.findOne({username: username});
+
+            if(!user){
+                return res.status(404).json({error: "User not found"});
+            }
+            else{
+                const safeUser = user.toObject();
+                delete safeUser.password;
+                return res.json(safeUser);
+            }
+        } catch (error) {
+            return res.status(500).json(error);
+        }
+    };
+
+    updateUser = async (req: express.Request, res: express.Response) => {
+        const username = req.body.username;
+
+        try {
+            const dbUser = await User.findOneAndUpdate(
+                {username: username}, 
+                {
+                    firstName: req.body.firstName,
+                    lastName: req.body.lastName,
+                    address: req.body.address,
+                    email: req.body.email,
+                    phone: req.body.phone,
+                    creditCard: req.body.creditCard
+                },
+                {new: true}
+            )
+            if(!dbUser){
+                return res.status(404).json({error: "User not found"});
+            }
+
+            const safeUser = dbUser.toObject();
             delete safeUser.password;
             return res.json(safeUser);
         } catch (error) {

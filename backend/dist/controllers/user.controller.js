@@ -18,12 +18,12 @@ const bcrypt_1 = __importDefault(require("bcrypt"));
 class UserController {
     constructor() {
         this.login = (req, res) => __awaiter(this, void 0, void 0, function* () {
-            let username = req.body.username;
-            let password = req.body.password;
+            const username = req.body.username;
+            const password = req.body.password;
             try {
-                const user = yield user_1.default.findOne({ "username": username });
+                const user = yield user_1.default.findOne({ username: username });
                 if (!user || !user.password) {
-                    return res.status(401).json({ "error": "Wrong username or password" });
+                    return res.status(401).json({ error: "Wrong username or password" });
                 }
                 const passwordMatch = yield bcrypt_1.default.compare(password, user.password);
                 if (!passwordMatch) {
@@ -35,7 +35,7 @@ class UserController {
                     return res.json(safeUser);
                 }
                 else {
-                    return res.status(401).json({ "error": "This account is pending approval" });
+                    return res.status(401).json({ error: "This account is pending approval" });
                 }
             }
             catch (error) {
@@ -43,19 +43,19 @@ class UserController {
             }
         });
         this.register = (req, res) => __awaiter(this, void 0, void 0, function* () {
-            let username = req.body.username;
-            let email = req.body.email;
+            const username = req.body.username;
+            const email = req.body.email;
             try {
-                const existingUsername = yield user_1.default.findOne({ "username": username });
+                const existingUsername = yield user_1.default.findOne({ username: username });
                 if (existingUsername) {
-                    return res.status(403).json({ "error": "Account with this username already exists" });
+                    return res.status(403).json({ error: "Account with this username already exists" });
                 }
-                const existingEmail = yield user_1.default.findOne({ "email": email });
+                const existingEmail = yield user_1.default.findOne({ email: email });
                 if (existingEmail) {
-                    return res.status(403).json({ "error": "Account with this email already exists" });
+                    return res.status(403).json({ error: "Account with this email already exists" });
                 }
                 const hashedPassword = yield bcrypt_1.default.hash(req.body.password, 10);
-                let newUser = new user_1.default({
+                const newUser = new user_1.default({
                     username: req.body.username,
                     password: hashedPassword,
                     type: req.body.type,
@@ -78,13 +78,13 @@ class UserController {
             }
         });
         this.changePassword = (req, res) => __awaiter(this, void 0, void 0, function* () {
-            let username = req.body.username;
-            let oldPassword = req.body.oldPassword;
-            let newPassword = req.body.newPassword;
+            const username = req.body.username;
+            const oldPassword = req.body.oldPassword;
+            const newPassword = req.body.newPassword;
             try {
-                const user = yield user_1.default.findOne({ "username": username });
+                const user = yield user_1.default.findOne({ username: username });
                 if (!user || !user.password) {
-                    return res.status(401).json({ "error": "Wrong username or password" });
+                    return res.status(401).json({ error: "Wrong username or password" });
                 }
                 const passwordMatch = yield bcrypt_1.default.compare(oldPassword, user.password);
                 if (!passwordMatch) {
@@ -94,6 +94,45 @@ class UserController {
                 user.password = hashedPassword;
                 yield user.save();
                 const safeUser = user.toObject();
+                delete safeUser.password;
+                return res.json(safeUser);
+            }
+            catch (error) {
+                return res.status(500).json(error);
+            }
+        });
+        this.getUser = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            const username = req.params.username;
+            try {
+                const user = yield user_1.default.findOne({ username: username });
+                if (!user) {
+                    return res.status(404).json({ error: "User not found" });
+                }
+                else {
+                    const safeUser = user.toObject();
+                    delete safeUser.password;
+                    return res.json(safeUser);
+                }
+            }
+            catch (error) {
+                return res.status(500).json(error);
+            }
+        });
+        this.updateUser = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            const username = req.body.username;
+            try {
+                const dbUser = yield user_1.default.findOneAndUpdate({ username: username }, {
+                    firstName: req.body.firstName,
+                    lastName: req.body.lastName,
+                    address: req.body.address,
+                    email: req.body.email,
+                    phone: req.body.phone,
+                    creditCard: req.body.creditCard
+                }, { new: true });
+                if (!dbUser) {
+                    return res.status(404).json({ error: "User not found" });
+                }
+                const safeUser = dbUser.toObject();
                 delete safeUser.password;
                 return res.json(safeUser);
             }

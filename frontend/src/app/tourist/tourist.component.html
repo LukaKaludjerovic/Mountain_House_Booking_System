@@ -1,1 +1,40 @@
-<p>tourist works!</p>
+<div id="container">
+    <div id="navbar">
+        <div class="navbar-option" [class]="{'selected': selectedTabIndex == 0}" (click)="changeTabIndex(0)">
+            Profile
+        </div>
+        <div class="navbar-option" [class]="{'selected': selectedTabIndex == 1}" (click)="changeTabIndex(1)">
+            Houses
+        </div>
+        <div class="navbar-option" [class]="{'selected': selectedTabIndex == 2}" (click)="changeTabIndex(2)">
+            Reservations
+        </div>
+    </div>
+
+    <hr>
+
+    @if (selectedTabIndex == 0) {
+        <app-profile />
+    }
+    
+    @if (selectedTabIndex == 1) {
+        HOUSES PAGE
+    }
+
+    @if (selectedTabIndex == 2) {
+        RESERVATIONS PAGE
+    }
+
+    <div id="spacer"></div>
+
+    <div id="actions">
+        <button (click)="logout()">
+            Log out
+        </button>
+
+        <button (click)="changePassword()">
+            Change password
+        </button>
+    </div>
+    
+</div>

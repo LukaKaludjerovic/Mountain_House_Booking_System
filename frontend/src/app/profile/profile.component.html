@@ -1,0 +1,55 @@
+<div id="profile-container">
+    <h1>Hello {{user.username}}!</h1>
+
+    <div class="field">
+        First name:
+        <div class="spacer"></div>
+        <input type="text" name="firstName" [(ngModel)]="user.firstName">
+    </div>
+
+    <div class="field">
+        Last name:
+        <div class="spacer"></div>
+        <input type="text" name="lastName" [(ngModel)]="user.lastName">
+    </div>
+
+    <div class="field">
+        Address:
+        <div class="spacer"></div>
+        <input type="text" name="address" [(ngModel)]="user.address">
+    </div>
+
+    <div class="field">
+        Email:
+        <div class="spacer"></div>
+        <input type="text" name="email" [(ngModel)]="user.email">
+    </div>
+
+    <div class="field">
+        Phone number:
+        <div class="spacer"></div>
+        <input type="text" name="phone" [(ngModel)]="user.phone">
+    </div>
+
+    <div class="field">
+        Credit card number:
+        <div class="spacer"></div>
+
+        @if (user.creditCard) {
+            <img height="20px" [src]="getCardIcon()">
+        }
+
+        <div class="spacer"></div>
+        <input type="text" name="creditCard" [(ngModel)]="user.creditCard">
+    </div>
+
+    <button (click)="update()">
+        Update
+    </button>
+
+    @if (errorMessage) {
+        <div id="error">
+            {{errorMessage}}
+        </div>
+    }
+</div>

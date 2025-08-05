@@ -133,22 +133,31 @@ export class RegisterComponent implements OnInit{
 
     for(const pattern of prefixes.diners){
       if(pattern.test(this.user.creditCard)){
-        this.errorMessage = "Diners card must have 15 digits";
-        return this.user.creditCard.length == 15;
+        if(this.user.creditCard.length != 15){
+          this.errorMessage = "Diners card must have 15 digits";
+          return false;
+        }
+        return true;
       }
     }
 
     for(const pattern of prefixes.mastercard){
       if(pattern.test(this.user.creditCard)){
-        this.errorMessage = "Master card must have 16 digits";
-        return this.user.creditCard.length == 16;
+        if(this.user.creditCard.length != 16){
+          this.errorMessage = "Master card must have 16 digits";
+          return false;
+        }
+        return true;
       }
     }
 
     for(const pattern of prefixes.visa){
       if(pattern.test(this.user.creditCard)){
-        this.errorMessage = "Visa card must have 16 digits";
-        return this.user.creditCard.length == 16;
+        if(this.user.creditCard.length != 16){
+          this.errorMessage = "Visa card must have 16 digits";
+          return false;
+        }
+        return true;
       }
     }
 

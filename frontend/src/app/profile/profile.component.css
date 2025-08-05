@@ -1,0 +1,24 @@
+#profile-container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    row-gap: 10px;
+    box-sizing: border-box;
+}
+
+.field {
+    display: flex;
+    width: 350px;
+}
+
+.spacer {
+    flex-grow: 1;
+}
+
+#error {
+    color: red;
+}
+
+input {
+    width: 144px;
+}

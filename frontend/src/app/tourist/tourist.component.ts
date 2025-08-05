@@ -1,12 +1,40 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { ProfileComponent } from "../profile/profile.component";
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-tourist',
   standalone: true,
-  imports: [],
+  imports: [ProfileComponent],
   templateUrl: './tourist.component.html',
   styleUrl: './tourist.component.css'
 })
-export class TouristComponent {
+export class TouristComponent implements OnInit{
+  ngOnInit(): void {
+    const username = localStorage.getItem("username");
 
+    if(!username){
+      this.router.navigate(["/login"]);
+    }
+  }
+
+  private router = inject(Router);
+
+  selectedTabIndex: number = 0;
+
+  changeTabIndex(tabIndex: number){
+    this.selectedTabIndex = tabIndex;
+  }
+
+  logout(){
+    if(confirm("Are you sure you want to log out?")){
+      this.router.navigate(["/login"]);
+    }
+  }
+
+  changePassword(){
+    if(confirm("Are you sure you want to change your password? You will be logged out.")){
+      this.router.navigate(["/change-password"]);
+    }
+  }
 }
