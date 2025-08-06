@@ -13,6 +13,7 @@ import { HousePhotosComponent } from "../house-photos/house-photos.component";
 })
 export class MyHousesComponent implements OnInit{
   @ViewChild('fileInput') fileInput!: ElementRef;
+  @ViewChild('jsonInput') jsonInput!: ElementRef;
 
   ngOnInit(): void {
     const username = localStorage.getItem("username");
@@ -139,4 +140,37 @@ export class MyHousesComponent implements OnInit{
       reader.readAsDataURL(file);
     }
   };
+
+  onJSONSelected(event: any) {
+    const file: File = event.target.files[0];
+    if(!file){
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = (e: any) => {
+      try {
+        const jsonData = JSON.parse(e.target.result);
+
+        this.newHouse.name = jsonData.name || "";
+        this.newHouse.place = jsonData.place || "";
+        this.newHouse.facilities = jsonData.facilities || "";
+        this.newHouse.price.summer = jsonData.price?.summer || "";
+        this.newHouse.price.winter = jsonData.price?.winter || "";
+        this.newHouse.phone = jsonData.phone || "";
+        this.newHouse.location.latitude = jsonData.location?.latitude || "";
+        this.newHouse.location.longitude = jsonData.location?.longitude || "";
+
+        this.errorMessage = "";
+      } catch (error) {
+        console.log(error);
+        this.errorMessage = "Uploaded JSON file could not be processed";
+      }
+    };
+
+    reader.readAsText(file);
+
+    event.target.value = "";
+  }
 }

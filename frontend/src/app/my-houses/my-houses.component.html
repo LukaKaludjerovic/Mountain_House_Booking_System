@@ -120,12 +120,13 @@
     </div>
 
     <div id="actions">
-        <button>
+        <button (click)="jsonInput.click()">
             Import from JSON
         </button>
         <button (click)="addHouse()">
             Add house
         </button>
+        <input type="file" #jsonInput accept="application/json" style="display: none" (change)="onJSONSelected($event)">
     </div>
 
     @if (errorMessage) {
