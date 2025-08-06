@@ -53,4 +53,34 @@ export class HouseController {
             res.status(500).json(error);
         }
     };
+
+    addHouse = async (req: express.Request, res: express.Response) => {
+        const name = req.body.name;
+
+        try {
+            const existingHouse = await House.findOne({name: name});
+            if(existingHouse){
+                return res.status(404).json({error: "House with this name already exists"});
+            }
+
+            const newHouse = new House({
+                owner: req.body.owner,
+                name: req.body.name,
+                place: req.body.place,
+                facilities: req.body.facilities,
+                price: req.body.price,
+                phone: req.body.phone,
+                location: req.body.location,
+                photos: req.body.photos
+            });
+
+            const allHouses = await House.find({});
+            newHouse.id = (allHouses.length + 1).toString();
+
+            await newHouse.save();
+            return res.json(newHouse);
+        } catch (error) {
+            return res.status(500).json(error);
+        }
+    };
 };

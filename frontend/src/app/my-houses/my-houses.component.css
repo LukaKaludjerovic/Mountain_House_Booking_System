@@ -6,6 +6,24 @@
     box-sizing: border-box;
 }
 
+.field {
+    display: flex;
+    width: 350px;
+}
+
+.spacer {
+    flex-grow: 1;
+}
+
+#error {
+    color: red;
+}
+
+#actions {
+    display: flex;
+    column-gap: 10px;
+}
+
 table {
     width: auto;
 }
@@ -19,4 +37,8 @@ th, td {
 input {
     width: 100%;
     box-sizing: border-box;
+}
+
+input.form {
+    width: 144px;
 }

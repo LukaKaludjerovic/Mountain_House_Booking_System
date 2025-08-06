@@ -40,7 +40,9 @@
                     <input type="text" name="longitude" [(ngModel)]="house.location.longitude">
                 </td>
                 <td>
-
+                    @if (house.photos.length) {
+                        x
+                    }
                 </td>
                 <td>
                     <button (click)="delete(house)">
@@ -55,4 +57,75 @@
             </tr>
         }
     </table>
+
+    <h1>Add new house</h1>
+
+    <div class="field">
+        Name:
+        <div class="spacer"></div>
+        <input type="text" name="name" class="form" [(ngModel)]="newHouse.name">
+    </div>
+
+    <div class="field">
+        Place:
+        <div class="spacer"></div>
+        <input type="text" name="place" class="form" [(ngModel)]="newHouse.place">
+    </div>
+
+    <div class="field">
+        Facilities:
+        <div class="spacer"></div>
+        <input type="text" name="facilities" class="form" [(ngModel)]="newHouse.facilities">
+    </div>
+
+    <div class="field">
+        Price (summer):
+        <div class="spacer"></div>
+        <input type="text" name="summerPrice" class="form" [(ngModel)]="newHouse.price.summer">
+    </div>
+
+    <div class="field">
+        Price (winter):
+        <div class="spacer"></div>
+        <input type="text" name="winterPrice" class="form" [(ngModel)]="newHouse.price.winter">
+    </div>
+
+    <div class="field">
+        Phone:
+        <div class="spacer"></div>
+        <input type="text" name="phone" class="form" [(ngModel)]="newHouse.phone">
+    </div>
+
+    <div class="field">
+        Latitude:
+        <div class="spacer"></div>
+        <input type="text" name="latitude" class="form" [(ngModel)]="newHouse.location.latitude">
+    </div>
+
+    <div class="field">
+        Longitude:
+        <div class="spacer"></div>
+        <input type="text" name="longitude" class="form" [(ngModel)]="newHouse.location.longitude">
+    </div>
+
+    <div class="field">
+        Photos:
+        <div class="spacer"></div>
+        <input type="file" name="photos" class="form" multiple>
+    </div>
+
+    <div id="actions">
+        <button>
+            Import from JSON
+        </button>
+        <button (click)="addHouse()">
+            Add house
+        </button>
+    </div>
+
+    @if (errorMessage) {
+        <div id="error">
+            {{errorMessage}}
+        </div>
+    }
 </div>

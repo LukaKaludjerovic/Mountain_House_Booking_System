@@ -58,6 +58,32 @@ class HouseController {
                 res.status(500).json(error);
             }
         });
+        this.addHouse = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            const name = req.body.name;
+            try {
+                const existingHouse = yield house_1.default.findOne({ name: name });
+                if (existingHouse) {
+                    return res.status(404).json({ error: "House with this name already exists" });
+                }
+                const newHouse = new house_1.default({
+                    owner: req.body.owner,
+                    name: req.body.name,
+                    place: req.body.place,
+                    facilities: req.body.facilities,
+                    price: req.body.price,
+                    phone: req.body.phone,
+                    location: req.body.location,
+                    photos: req.body.photos
+                });
+                const allHouses = yield house_1.default.find({});
+                newHouse.id = (allHouses.length + 1).toString();
+                yield newHouse.save();
+                return res.json(newHouse);
+            }
+            catch (error) {
+                return res.status(500).json(error);
+            }
+        });
     }
 }
 exports.HouseController = HouseController;

@@ -22,4 +22,8 @@ export class HouseService {
   updateHouse(house: House){
     return this.http.put<House>(`${this.baseUrl}/update`, house);
   };
+
+  addHouse(house: House){
+    return this.http.post<House>(`${this.baseUrl}/addHouse`, house);
+  }
 }

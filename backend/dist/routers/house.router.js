@@ -9,4 +9,5 @@ const HouseRouter = express_1.default.Router();
 HouseRouter.route("/get-houses/:username").get((req, res) => new house_controller_1.HouseController().getHousesByUsername(req, res));
 HouseRouter.route("/delete/:id").delete((req, res) => new house_controller_1.HouseController().deleteHouse(req, res));
 HouseRouter.route("/update").put((req, res) => new house_controller_1.HouseController().updateHouse(req, res));
+HouseRouter.route("/addHouse").post((req, res) => new house_controller_1.HouseController().addHouse(req, res));
 exports.default = HouseRouter;

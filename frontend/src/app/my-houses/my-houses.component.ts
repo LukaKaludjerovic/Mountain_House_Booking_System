@@ -27,6 +27,8 @@ export class MyHousesComponent implements OnInit{
   private houseService = inject(HouseService);
 
   houses: House[] = [];
+  newHouse: House = new House();
+  errorMessage: string = "";
 
   delete(house: House){
     if(!confirm("Are you sure you want to delete this house?")){
@@ -53,4 +55,50 @@ export class MyHousesComponent implements OnInit{
       }
     });
   };
+
+  addHouse(){
+    if(!this.validateFields()){
+      return;
+    }
+
+    if(!this.newHouse.photos.length){
+      if(!confirm("Are you sure you want to add a house without any photo?")){
+        return;
+      }
+    }
+
+    this.newHouse.owner = localStorage.getItem("username")!;
+
+    this.houseService.addHouse(this.newHouse).subscribe({
+      next: newHouse => {
+        this.houses.push(newHouse);
+        this.newHouse = new House();
+        return;
+      },
+      error: error => {
+        if(error.status == 404){
+          this.errorMessage = error.error.error;
+        }
+      }
+    })
+  }
+
+  private validateFields(){
+    this.errorMessage = "";
+
+    if(this.newHouse.name == ""
+      || this.newHouse.place == ""
+      || this.newHouse.facilities == ""
+      || this.newHouse.price.summer == ""
+      || this.newHouse.price.winter == ""
+      || this.newHouse.phone == ""
+      || this.newHouse.location.latitude == ""
+      || this.newHouse.location.longitude == ""
+    ){
+      this.errorMessage = "All fields are required";
+      return false;
+    }
+
+    return true;
+  }
 }
