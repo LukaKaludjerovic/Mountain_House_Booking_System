@@ -85,6 +85,16 @@ class HouseController {
                 return res.status(500).json(error);
             }
         });
+        this.getHouse = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            const id = req.params.id;
+            try {
+                const house = yield house_1.default.findOne({ id: id });
+                return res.json(house);
+            }
+            catch (error) {
+                res.status(500).json(error);
+            }
+        });
     }
 }
 exports.HouseController = HouseController;

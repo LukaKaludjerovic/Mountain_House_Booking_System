@@ -41,9 +41,9 @@
                         <input type="text" name="longitude" [(ngModel)]="house.location.longitude">
                     </td>
                     <td>
-                        @if (house.photos.length) {
-                            x
-                        }
+                        <button (click)="viewPhotos(house)">
+                            Photos
+                        </button>
                     </td>
                     <td>
                         <button (click)="delete(house)">
@@ -116,7 +116,7 @@
     <div class="field">
         Photos:
         <div class="spacer"></div>
-        <input type="file" name="photos" class="form" multiple>
+        <input type="file" name="photos" #fileInput class="form" accept="image/jpeg image/png" multiple (change)="onFilesSelected($event)">
     </div>
 
     <div id="actions">

@@ -10,7 +10,7 @@ const user_router_1 = __importDefault(require("./routers/user.router"));
 const house_router_1 = __importDefault(require("./routers/house.router"));
 const app = (0, express_1.default)();
 app.use((0, cors_1.default)());
-app.use(express_1.default.json());
+app.use(express_1.default.json({ limit: "10mb" }));
 mongoose_1.default.connect("mongodb://127.0.0.1:27017/mountainhouse");
 const connection = mongoose_1.default.connection;
 connection.once("open", () => console.log("DB connection OK"));

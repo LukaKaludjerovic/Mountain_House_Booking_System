@@ -12,7 +12,7 @@ export class HouseService {
   constructor() { }
 
   getHousesByUsername(username: string){
-    return this.http.get<House[]>(`${this.baseUrl}/get-houses/${username}`);
+    return this.http.get<House[]>(`${this.baseUrl}/getHouses/${username}`);
   };
 
   deleteHouse(id: string){
@@ -25,5 +25,9 @@ export class HouseService {
 
   addHouse(house: House){
     return this.http.post<House>(`${this.baseUrl}/addHouse`, house);
+  }
+
+  getHouse(id: string){
+    return this.http.get<House>(`${this.baseUrl}/getHouse/${id}`);
   }
 }

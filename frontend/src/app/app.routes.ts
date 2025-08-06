@@ -7,6 +7,7 @@ import { AdminComponent } from './admin/admin.component';
 import { LoginAdminComponent } from './login-admin/login-admin.component';
 import { ChangePasswordComponent } from './change-password/change-password.component';
 import { HomeComponent } from './home/home.component';
+import { HousePhotosComponent } from './house-photos/house-photos.component';
 
 export const routes: Routes = [
     {path: "", component: HomeComponent},
@@ -16,5 +17,6 @@ export const routes: Routes = [
     {path: "change-password", component: ChangePasswordComponent},
     {path: "tourist", component: TouristComponent},
     {path: "owner", component: OwnerComponent},
-    {path: "admin", component: AdminComponent}
+    {path: "admin", component: AdminComponent},
+    {path: "house/:id/photos", component: HousePhotosComponent}
 ];

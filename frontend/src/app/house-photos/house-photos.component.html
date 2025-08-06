@@ -1,0 +1,26 @@
+<div id="container">
+    <h1>Photos of {{house.name}}</h1>
+
+    <div class="field">
+        Add photos:
+        <div class="spacer"></div>
+        <input type="file" name="photos" #fileInput accept="image/jpeg image/png" multiple (change)="onFilesSelected($event)">
+    </div>
+
+    <div class="error">
+        {{errorMessage}}
+    </div>
+
+    @if (this.house.photos.length) {
+        <div class="photo-grid">
+            @for (photo of this.house.photos; track $index) {
+                <div class="photo" (click)="delete(photo)">
+                    <img [src]="photo">
+                </div>
+            }
+        </div>
+    }
+    @else {
+        <h4>This house does not have any photos yet!</h4>
+    }
+</div>

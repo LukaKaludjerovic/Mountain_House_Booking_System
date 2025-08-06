@@ -1,7 +1,8 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
 import { House } from '../models/House';
 import { HouseService } from '../services/house.service';
 import { FormsModule } from '@angular/forms';
+import { HousePhotosComponent } from "../house-photos/house-photos.component";
 
 @Component({
   selector: 'app-my-houses',
@@ -11,6 +12,8 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './my-houses.component.css'
 })
 export class MyHousesComponent implements OnInit{
+  @ViewChild('fileInput') fileInput!: ElementRef;
+
   ngOnInit(): void {
     const username = localStorage.getItem("username");
     if(!username){
@@ -73,6 +76,7 @@ export class MyHousesComponent implements OnInit{
       next: newHouse => {
         this.houses.push(newHouse);
         this.newHouse = new House();
+        this.fileInput.nativeElement.value = "";
         return;
       },
       error: error => {
@@ -101,4 +105,38 @@ export class MyHousesComponent implements OnInit{
 
     return true;
   }
+
+  viewPhotos(house: House){
+    const url = `/house/${house.id}/photos`;
+    window.open(url, "_blank");
+  }
+
+  onFilesSelected(event: any){
+    const files: File[] = event.target.files;
+
+    if(!files || !files.length){
+      return;
+    }
+
+    for(const file of files){
+      if(file.type != "image/jpeg" && file.type != "image/png"){
+        this.errorMessage = "Photos must be in .jpg or .png format";
+        return;
+      }
+
+      const img = new Image();
+      const reader = new FileReader();
+
+      reader.onload = (e: any) => {
+        img.src = e.target.result;
+
+        img.onload = () => {
+          this.newHouse.photos.push(e.target.result);
+          this.errorMessage = "";
+        };
+      };
+
+      reader.readAsDataURL(file);
+    }
+  };
 }
