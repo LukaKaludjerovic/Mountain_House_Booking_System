@@ -34,6 +34,9 @@ class UserController {
                     delete safeUser.password;
                     return res.json(safeUser);
                 }
+                else if (user.state == "rejected") {
+                    return res.status(401).json({ error: "This account has been rejected" });
+                }
                 else {
                     return res.status(401).json({ error: "This account is pending approval" });
                 }
@@ -48,10 +51,16 @@ class UserController {
             try {
                 const existingUsername = yield user_1.default.findOne({ username: username });
                 if (existingUsername) {
+                    if (existingUsername.state == "rejected") {
+                        return res.status(403).json({ error: "This username has been rejected" });
+                    }
                     return res.status(403).json({ error: "Account with this username already exists" });
                 }
                 const existingEmail = yield user_1.default.findOne({ email: email });
                 if (existingEmail) {
+                    if (existingEmail.state == "rejected") {
+                        return res.status(403).json({ error: "This email has been rejected" });
+                    }
                     return res.status(403).json({ error: "Account with this email already exists" });
                 }
                 const hashedPassword = yield bcrypt_1.default.hash(req.body.password, 10);
@@ -91,6 +100,12 @@ class UserController {
                 if (!passwordMatch) {
                     return res.status(401).json({ error: "Wrong username or password" });
                 }
+                if (user.state == "pending") {
+                    return res.status(401).json({ error: "Password cannot be changed if account is pending approval" });
+                }
+                if (user.state == "rejected") {
+                    return res.status(401).json({ error: "Password cannot be changed if account has been rejected" });
+                }
                 const hashedPassword = yield bcrypt_1.default.hash(newPassword, 10);
                 user.password = hashedPassword;
                 yield user.save();
@@ -129,7 +144,8 @@ class UserController {
                     email: req.body.email,
                     phone: req.body.phone,
                     creditCard: req.body.creditCard,
-                    profilePhoto: req.body.profilePhoto
+                    profilePhoto: req.body.profilePhoto,
+                    state: req.body.state
                 }, { new: true });
                 if (!dbUser) {
                     return res.status(404).json({ error: "User not found" });
@@ -137,6 +153,15 @@ class UserController {
                 const safeUser = dbUser.toObject();
                 delete safeUser.password;
                 return res.json(safeUser);
+            }
+            catch (error) {
+                return res.status(500).json(error);
+            }
+        });
+        this.getRequests = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            try {
+                const requests = yield user_1.default.find({ state: "pending" });
+                return res.json(requests);
             }
             catch (error) {
                 return res.status(500).json(error);

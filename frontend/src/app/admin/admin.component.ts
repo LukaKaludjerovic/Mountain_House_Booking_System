@@ -1,10 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { RequestsComponent } from "../requests/requests.component";
 
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [],
+  imports: [RequestsComponent],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css'
 })
@@ -19,6 +20,12 @@ export class AdminComponent implements OnInit{
   }
 
   private router = inject(Router);
+
+  selectedTabIndex: number = 0;
+
+  changeTabIndex(tabIndex: number){
+    this.selectedTabIndex = tabIndex;
+  }
 
   logout(){
     if(confirm("Are you sure you want to log out?")){

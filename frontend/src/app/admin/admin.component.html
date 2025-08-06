@@ -1,7 +1,22 @@
 <div id="container">
-    <div>
-        ADMIN PAGE
+    <div id="navbar">
+        <div class="navbar-option" [class]="{'selected': selectedTabIndex == 0}" (click)="changeTabIndex(0)">
+            Users
+        </div>
+        <div class="navbar-option" [class]="{'selected': selectedTabIndex == 1}" (click)="changeTabIndex(1)">
+            Requests
+        </div>
     </div>
+
+    <hr>
+    
+    @if (selectedTabIndex == 0) {
+        USERS PAGE
+    }
+
+    @if (selectedTabIndex == 1) {
+        <app-requests />
+    }
 
     <div id="spacer"></div>
 

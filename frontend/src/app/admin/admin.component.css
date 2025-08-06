@@ -9,6 +9,23 @@
     overflow-y: auto;
 }
 
+#navbar {
+    display: flex;
+    justify-content: space-evenly;
+    width: 100%;
+    font-size: 18px;
+}
+
+.navbar-option{
+    width: 150px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.navbar-option.selected {
+    font-weight: bold;
+}
+
 #spacer {
     flex-grow: 1;
 }
@@ -16,4 +33,12 @@
 #actions {
     display: flex;
     column-gap: 10px;
+}
+
+hr {
+    width: 100%;
+    height: 1px;
+    background-color: black;
+    border: none;
+    margin: 10px 0;
 }

@@ -43,4 +43,8 @@ export class UserService {
   updateUser(user: User){
     return this.http.put<User>(`${this.baseUrl}/update`, user);
   }
+
+  getRequests(){
+    return this.http.get<User[]>(`${this.baseUrl}/requests`);
+  }
 }

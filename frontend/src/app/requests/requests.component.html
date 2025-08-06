@@ -1,0 +1,40 @@
+<div id="requests-container">
+    <h1>Pending requests</h1>
+
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>First name</th>
+            <th>Last name</th>
+            <th>Type</th>
+            <th>Gender</th>
+            <th>Address</th>
+            <th>Phone number</th>
+            <th>Email</th>
+            <th>Credit card number</th>
+        </tr>
+        @for (request of this.requests; track $index) {
+            <tr>
+                <td>{{request.username}}</td>
+                <td>{{request.firstName}}</td>
+                <td>{{request.lastName}}</td>
+                <td>{{request.type}}</td>
+                <td>{{request.gender}}</td>
+                <td>{{request.address}}</td>
+                <td>{{request.phone}}</td>
+                <td>{{request.email}}</td>
+                <td>{{request.creditCard}}</td>
+                <td>
+                    <button (click)="reject(request)">
+                        Reject
+                    </button>
+                </td>
+                <td>
+                    <button (click)="accept(request)">
+                        Approve
+                    </button>
+                </td>
+            </tr>
+        }
+    </table>
+</div>

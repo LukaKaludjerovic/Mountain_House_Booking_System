@@ -23,6 +23,9 @@ export class UserController {
                 delete safeUser.password;
                 return res.json(safeUser);
             }
+            else if(user.state == "rejected"){
+                return res.status(401).json({error: "This account has been rejected"});
+            }
             else{
                 return res.status(401).json({error: "This account is pending approval"});
             }
@@ -38,11 +41,17 @@ export class UserController {
         try{
             const existingUsername = await User.findOne({username: username});
             if(existingUsername){
+                if(existingUsername.state == "rejected"){
+                    return res.status(403).json({error: "This username has been rejected"});
+                }
                 return res.status(403).json({error: "Account with this username already exists"});
             }
             
             const existingEmail = await User.findOne({email: email});
             if(existingEmail){
+                if(existingEmail.state == "rejected"){
+                    return res.status(403).json({error: "This email has been rejected"});
+                }
                 return res.status(403).json({error: "Account with this email already exists"});
             }
 
@@ -86,6 +95,13 @@ export class UserController {
             const passwordMatch = await bcrypt.compare(oldPassword, user.password);
             if(!passwordMatch){
                 return res.status(401).json({error: "Wrong username or password"});
+            }
+
+            if(user.state == "pending"){
+                return res.status(401).json({error: "Password cannot be changed if account is pending approval"});
+            }
+            if(user.state == "rejected"){
+                return res.status(401).json({error: "Password cannot be changed if account has been rejected"});
             }
 
             const hashedPassword = await bcrypt.hash(newPassword, 10);
@@ -132,7 +148,8 @@ export class UserController {
                     email: req.body.email,
                     phone: req.body.phone,
                     creditCard: req.body.creditCard,
-                    profilePhoto: req.body.profilePhoto
+                    profilePhoto: req.body.profilePhoto,
+                    state: req.body.state
                 },
                 {new: true}
             )
@@ -143,6 +160,16 @@ export class UserController {
             const safeUser = dbUser.toObject();
             delete safeUser.password;
             return res.json(safeUser);
+        } catch (error) {
+            return res.status(500).json(error);
+        }
+    };
+
+    getRequests = async (req: express.Request, res: express.Response) => {
+        try {
+            const requests = await User.find({state: "pending"});
+
+            return res.json(requests);
         } catch (error) {
             return res.status(500).json(error);
         }
