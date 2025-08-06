@@ -33,3 +33,13 @@ input, select {
     width: 100%;
     box-sizing: border-box;
 }
+
+.active {
+    background-color: lightgreen;
+    text-transform: capitalize;
+}
+
+.deactivated {
+    background-color: lightcoral;
+    text-transform: capitalize;
+}

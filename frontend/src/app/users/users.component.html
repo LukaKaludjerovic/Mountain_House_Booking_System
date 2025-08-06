@@ -60,7 +60,9 @@
                 <td>
                     {{user.creditCard}}
                 </td>
-                <td>{{user.state}}</td>
+                <td [ngClass]="{'active': user.state == 'active', 'deactivated': user.state == 'deactivated'}">
+                    {{user.state}}
+                </td>
                 <td>
                     @if (user.state == "active") {
                         <button (click)="toggleState(user)">
