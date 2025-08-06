@@ -106,4 +106,14 @@ export class HouseController {
             res.status(500).json(error);
         }
     };
+
+    getNumberOfHouses = async (req: express.Request, res: express.Response) => {
+        try {
+            const numberOfHouses = await House.countDocuments({});
+
+            return res.json(numberOfHouses);
+        } catch (error) {
+            res.status(500).json(error);
+        }
+    };
 };

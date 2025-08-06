@@ -34,4 +34,8 @@ export class HouseService {
   getHouses(){
     return this.http.get<House[]>(`${this.baseUrl}/getHouses`);
   }
+
+  getNumberOfHouses(){
+    return this.http.get<number>(`${this.baseUrl}/number`);
+  }
 }

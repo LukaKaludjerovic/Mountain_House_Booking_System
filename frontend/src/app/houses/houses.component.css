@@ -1,0 +1,22 @@
+#houses-container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    row-gap: 10px;
+    box-sizing: border-box;
+}
+
+#sort-actions {
+    display: flex;
+    column-gap: 20px;
+}
+
+table {
+    width: auto;
+}
+
+th, td {
+    text-align: center;
+    padding: 8px;
+    border: 1px solid #ccc;
+}

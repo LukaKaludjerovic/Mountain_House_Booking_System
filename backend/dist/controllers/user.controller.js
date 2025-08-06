@@ -187,6 +187,21 @@ class UserController {
                 return res.status(500).json(error);
             }
         });
+        this.getNumberOfUsers = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            try {
+                const users = yield user_1.default.find({ state: "active" });
+                const tourists = users.filter(u => u.type == "tourist").length;
+                const owners = users.filter(u => u.type == "owner").length;
+                const result = {
+                    tourists: tourists,
+                    owners: owners
+                };
+                return res.json(result);
+            }
+            catch (error) {
+                return res.status(500).json(error);
+            }
+        });
     }
 }
 exports.UserController = UserController;

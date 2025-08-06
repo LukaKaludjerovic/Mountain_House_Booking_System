@@ -104,6 +104,15 @@ class HouseController {
                 res.status(500).json(error);
             }
         });
+        this.getNumberOfHouses = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            try {
+                const numberOfHouses = yield house_1.default.countDocuments({});
+                return res.json(numberOfHouses);
+            }
+            catch (error) {
+                res.status(500).json(error);
+            }
+        });
     }
 }
 exports.HouseController = HouseController;

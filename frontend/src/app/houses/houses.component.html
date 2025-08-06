@@ -1,0 +1,56 @@
+<div id="houses-container">
+    <h1>All houses in the system</h1>
+
+    <div id="sort-actions">
+        <label>
+            <input type="radio" name="sort" value="none" id="none" [(ngModel)]="sortOption" (change)="onSortChange($event)">
+            Default
+        </label>
+
+        <label>
+            <input type="radio" name="sort" value="nameAsc" id="nameAsc" [(ngModel)]="sortOption" (change)="onSortChange($event)">
+            Name &#8593;
+        </label>
+
+        <label>
+            <input type="radio" name="sort" value="nameDesc" id="nameDesc" [(ngModel)]="sortOption" (change)="onSortChange($event)">
+            Name &#8595;
+        </label>
+
+        <label>
+            <input type="radio" name="sort" value="placeAsc" id="placeAsc" [(ngModel)]="sortOption" (change)="onSortChange($event)">
+            Place &#8593;
+        </label>
+
+        <label>
+            <input type="radio" name="sort" value="placeDesc" id="placeDesc" [(ngModel)]="sortOption" (change)="onSortChange($event)">
+            Place &#8595;
+        </label>
+    </div>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Place</th>
+            @if (this.username) {
+                <th>Average rating</th>
+                <th>Stars</th>
+            }
+        </tr>
+        @for (house of this.houses; track $index) {
+            <tr>
+                <td>{{house.name}}</td>
+                <td>{{house.place}}</td>
+                @if (this.username) {
+                    <td>0.0</td>
+                    <td>* * * * *</td>
+                    <td>
+                        <button (click)="view(house)">
+                            View
+                        </button>
+                    </td>
+                }
+            </tr>
+        }
+    </table>
+</div>

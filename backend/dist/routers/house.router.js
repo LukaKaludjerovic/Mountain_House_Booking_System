@@ -12,4 +12,5 @@ HouseRouter.route("/update").put((req, res) => new house_controller_1.HouseContr
 HouseRouter.route("/addHouse").post((req, res) => new house_controller_1.HouseController().addHouse(req, res));
 HouseRouter.route("/getHouse/:id").get((req, res) => new house_controller_1.HouseController().getHouse(req, res));
 HouseRouter.route("/getHouses").get((req, res) => new house_controller_1.HouseController().getHouses(req, res));
+HouseRouter.route("/number").get((req, res) => new house_controller_1.HouseController().getNumberOfHouses(req, res));
 exports.default = HouseRouter;

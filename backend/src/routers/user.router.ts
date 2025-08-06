@@ -10,5 +10,6 @@ UserRouter.route("/get-user/:username").get((req, res) => new UserController().g
 UserRouter.route("/update").put((req, res) => new UserController().updateUser(req, res));
 UserRouter.route("/requests").get((req, res) => new UserController().getRequests(req, res));
 UserRouter.route("").get((req, res) => new UserController().getUsers(req, res));
+UserRouter.route("/number").get((req, res) => new UserController().getNumberOfUsers(req, res));
 
 export default UserRouter;
