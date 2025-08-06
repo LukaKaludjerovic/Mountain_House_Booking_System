@@ -1,11 +1,12 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ProfileComponent } from "../profile/profile.component";
+import { MyHousesComponent } from "../my-houses/my-houses.component";
 
 @Component({
   selector: 'app-owner',
   standalone: true,
-  imports: [ProfileComponent],
+  imports: [ProfileComponent, MyHousesComponent],
   templateUrl: './owner.component.html',
   styleUrl: './owner.component.css'
 })

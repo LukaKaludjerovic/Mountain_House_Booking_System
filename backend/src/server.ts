@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors"
 import mongoose from "mongoose";
 import UserRouter from "./routers/user.router";
+import HouseRouter from "./routers/house.router";
 
 const app = express();
 app.use(cors());
@@ -13,6 +14,7 @@ connection.once("open", () => console.log("DB connection OK"));
 
 const router = express.Router();
 router.use("/users", UserRouter);
+router.use("/houses", HouseRouter);
 
 app.use("/", router);
 app.listen(4000, () => console.log("Server is running on port 4000..."));
