@@ -6,8 +6,20 @@
     box-sizing: border-box;
 }
 
+#profile-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#profile-photo img {
+    max-width: 30px;
+    max-height: 30px;
+    object-fit: contain;
+}
+
 table {
-    border-collapse: collapse;
     width: auto;
 }
 

@@ -52,5 +52,39 @@ export class UsersComponent implements OnInit{
         }
       }
     })
+  };
+
+  onFileSelected(event: any, user: User){
+    const file: File = event.target.files[0];
+
+    if(!file){
+      return;
+    }
+
+    if(file.type != "image/jpeg" && file.type != "image/png"){
+      alert("Profile picture must be in .jpg or .png format");
+      return;
+    }
+
+    const img = new Image();
+    const reader = new FileReader();
+
+    reader.onload = (e: any) => {
+      img.src = e.target.result;
+
+      img.onload = () => {
+        const width = img.width;
+        const height = img.height;
+
+        if(width < 100 || width > 300 || height < 100 || height > 300){
+          alert("Profile picture must be between 100x100 and 300x300 pixels");
+          return;
+        }
+
+        user.profilePhoto = e.target.result;
+      };
+    };
+
+    reader.readAsDataURL(file);
   }
 }
