@@ -26,6 +26,9 @@ export class UserController {
             else if(user.state == "rejected"){
                 return res.status(401).json({error: "This account has been rejected"});
             }
+            else if(user.state == "deactivated"){
+                return res.status(401).json({error: "This account has been deactivated"});
+            }
             else{
                 return res.status(401).json({error: "This account is pending approval"});
             }
@@ -103,6 +106,9 @@ export class UserController {
             if(user.state == "rejected"){
                 return res.status(401).json({error: "Password cannot be changed if account has been rejected"});
             }
+            if(user.state == "deactivated"){
+                return res.status(401).json({error: "Password cannot be changed if account has been deactivated"});
+            }
 
             const hashedPassword = await bcrypt.hash(newPassword, 10);
 
@@ -144,6 +150,8 @@ export class UserController {
                 {
                     firstName: req.body.firstName,
                     lastName: req.body.lastName,
+                    type: req.body.type,
+                    gender: req.body.gender,
                     address: req.body.address,
                     email: req.body.email,
                     phone: req.body.phone,
@@ -170,6 +178,19 @@ export class UserController {
             const requests = await User.find({state: "pending"});
 
             return res.json(requests);
+        } catch (error) {
+            return res.status(500).json(error);
+        }
+    };
+
+    getUsers = async (req: express.Request, res: express.Response) => {
+        try {
+            const users = await User.find({
+                state: {$in: ["active", "deactivated"]}, 
+                type: {$in: ["tourist", "owner"]}
+            });
+
+            return res.json(users);
         } catch (error) {
             return res.status(500).json(error);
         }

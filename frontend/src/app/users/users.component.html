@@ -1,0 +1,73 @@
+<div id="users-container">
+    <h1>All accounts in the system</h1>
+
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>First name</th>
+            <th>Last name</th>
+            <th>Type</th>
+            <th>Gender</th>
+            <th>Address</th>
+            <th>Phone number</th>
+            <th>Email</th>
+            <th>Credit card number</th>
+            <th>State</th>
+        </tr>
+        @for (user of this.users; track $index) {
+            <tr>
+                <td>
+                    {{user.username}}
+                </td>
+                <td>
+                    <input type="text" name="firstName" [(ngModel)]="user.firstName">
+                </td>
+                <td>
+                    <input type="text" name="lastName" [(ngModel)]="user.lastName">
+                </td>
+                <td>
+                    <select name="type" [(ngModel)]="user.type">
+                        <option value="tourist">Tourist</option>
+                        <option value="owner">Owner</option>
+                    </select>
+                </td>
+                <td>
+                    <select name="gender" [(ngModel)]="user.gender">
+                        <option value="M">Male</option>
+                        <option value="F">Female</option>
+                    </select>
+                </td>
+                <td>
+                    <input type="text" name="address" [(ngModel)]="user.address">
+                </td>
+                <td>
+                    <input type="text" name="phone" [(ngModel)]="user.phone">
+                </td>
+                <td>
+                    <input type="text" name="email" [(ngModel)]="user.email">
+                </td>
+                <td>
+                    {{user.creditCard}}
+                </td>
+                <td>{{user.state}}</td>
+                <td>
+                    @if (user.state == "active") {
+                        <button (click)="toggleState(user)">
+                            Deactivate
+                        </button>
+                    }
+                    @else {
+                        <button (click)="toggleState(user)">
+                            Activate
+                        </button>
+                    }
+                </td>
+                <td>
+                    <button (click)="update(user)">
+                        Update
+                    </button>
+                </td>
+            </tr>
+        }
+    </table>
+</div>

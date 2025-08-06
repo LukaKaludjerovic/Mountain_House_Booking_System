@@ -9,5 +9,6 @@ UserRouter.route("/change-password").put((req, res) => new UserController().chan
 UserRouter.route("/get-user/:username").get((req, res) => new UserController().getUser(req, res));
 UserRouter.route("/update").put((req, res) => new UserController().updateUser(req, res));
 UserRouter.route("/requests").get((req, res) => new UserController().getRequests(req, res));
+UserRouter.route("").get((req, res) => new UserController().getUsers(req, res));
 
 export default UserRouter;

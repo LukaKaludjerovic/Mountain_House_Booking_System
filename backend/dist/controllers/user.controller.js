@@ -37,6 +37,9 @@ class UserController {
                 else if (user.state == "rejected") {
                     return res.status(401).json({ error: "This account has been rejected" });
                 }
+                else if (user.state == "deactivated") {
+                    return res.status(401).json({ error: "This account has been deactivated" });
+                }
                 else {
                     return res.status(401).json({ error: "This account is pending approval" });
                 }
@@ -106,6 +109,9 @@ class UserController {
                 if (user.state == "rejected") {
                     return res.status(401).json({ error: "Password cannot be changed if account has been rejected" });
                 }
+                if (user.state == "deactivated") {
+                    return res.status(401).json({ error: "Password cannot be changed if account has been deactivated" });
+                }
                 const hashedPassword = yield bcrypt_1.default.hash(newPassword, 10);
                 user.password = hashedPassword;
                 yield user.save();
@@ -140,6 +146,8 @@ class UserController {
                 const dbUser = yield user_1.default.findOneAndUpdate({ username: username }, {
                     firstName: req.body.firstName,
                     lastName: req.body.lastName,
+                    type: req.body.type,
+                    gender: req.body.gender,
                     address: req.body.address,
                     email: req.body.email,
                     phone: req.body.phone,
@@ -162,6 +170,18 @@ class UserController {
             try {
                 const requests = yield user_1.default.find({ state: "pending" });
                 return res.json(requests);
+            }
+            catch (error) {
+                return res.status(500).json(error);
+            }
+        });
+        this.getUsers = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            try {
+                const users = yield user_1.default.find({
+                    state: { $in: ["active", "deactivated"] },
+                    type: { $in: ["tourist", "owner"] }
+                });
+                return res.json(users);
             }
             catch (error) {
                 return res.status(500).json(error);

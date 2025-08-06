@@ -47,4 +47,8 @@ export class UserService {
   getRequests(){
     return this.http.get<User[]>(`${this.baseUrl}/requests`);
   }
+
+  getUsers(){
+    return this.http.get<User[]>(`${this.baseUrl}`);
+  }
 }
