@@ -1,0 +1,41 @@
+<div id="all-houses-container">
+    <h1>All houses</h1>
+
+    <table>
+        <tr>
+            <th>Owner</th>
+            <th>Name</th>
+            <th>Place</th>
+            <th>Facilities</th>
+            <th>Price (summer)</th>
+            <th>Price (winter)</th>
+            <th>Phone</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+            <th>Photos</th>
+        </tr>
+        @for (house of this.houses; track $index) {
+            <tr>
+                <td>{{house.owner}}</td>
+                <td>{{house.name}}</td>
+                <td>{{house.place}}</td>
+                <td>{{house.facilities}}</td>
+                <td>{{house.price.summer}}</td>
+                <td>{{house.price.winter}}</td>
+                <td>{{house.phone}}</td>
+                <td>{{house.location.latitude}}</td>
+                <td>{{house.location.longitude}}</td>
+                <td>
+                    <button (click)="viewPhotos(house)">
+                        Photos
+                    </button>
+                </td>
+                <td>
+                    <button (click)="block(house)">
+                        Block
+                    </button>
+                </td>
+            </tr>
+        }
+    </table>
+</div>

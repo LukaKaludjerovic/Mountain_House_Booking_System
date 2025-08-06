@@ -6,6 +6,9 @@
         <div class="navbar-option" [class]="{'selected': selectedTabIndex == 1}" (click)="changeTabIndex(1)">
             Requests
         </div>
+        <div class="navbar-option" [class]="{'selected': selectedTabIndex == 2}" (click)="changeTabIndex(2)">
+            Houses
+        </div>
     </div>
 
     <hr>
@@ -16,6 +19,10 @@
 
     @if (selectedTabIndex == 1) {
         <app-requests />
+    }
+
+    @if (selectedTabIndex == 2){
+        <app-all-houses />
     }
 
     <div id="spacer"></div>

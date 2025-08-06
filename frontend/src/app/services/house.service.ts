@@ -30,4 +30,8 @@ export class HouseService {
   getHouse(id: string){
     return this.http.get<House>(`${this.baseUrl}/getHouse/${id}`);
   }
+
+  getHouses(){
+    return this.http.get<House[]>(`${this.baseUrl}/getHouses`);
+  }
 }

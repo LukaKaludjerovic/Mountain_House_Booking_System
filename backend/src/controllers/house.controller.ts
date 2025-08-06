@@ -95,5 +95,15 @@ export class HouseController {
         } catch (error) {
             res.status(500).json(error);
         }
-    }
+    };
+
+    getHouses = async (req: express.Request, res: express.Response) => {
+        try {
+            const houses = await House.find({});
+
+            return res.json(houses);
+        } catch (error) {
+            res.status(500).json(error);
+        }
+    };
 };

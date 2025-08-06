@@ -19,6 +19,11 @@ export class HousePhotosComponent implements OnInit{
       return;
     }
 
+    const editable = this.route.snapshot.queryParamMap.get("editable");
+    if(editable){
+      this.editable = editable == "true";
+    }
+
     this.houseService.getHouse(houseId).subscribe({
       next: house => {
         this.house = house;
@@ -30,6 +35,7 @@ export class HousePhotosComponent implements OnInit{
   private houseService = inject(HouseService);
 
   house: House = new House();
+  editable: boolean = false;
   errorMessage: string = "";
 
   onFilesSelected(event: any){
@@ -72,6 +78,10 @@ export class HousePhotosComponent implements OnInit{
   };
 
   delete(photoToDelete: string){
+    if(!this.editable){
+      return;
+    }
+    
     if(!confirm("Are you sure you want to delete this photo?")){
       return;
     }
