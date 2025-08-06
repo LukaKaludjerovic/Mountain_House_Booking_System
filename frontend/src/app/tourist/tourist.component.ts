@@ -29,7 +29,9 @@ export class TouristComponent implements OnInit{
 
   logout(){
     if(confirm("Are you sure you want to log out?")){
-      this.router.navigate(["/login"]);
+      localStorage.removeItem("username");
+      localStorage.removeItem("type");
+      this.router.navigate(["/"]);
     }
   }
 

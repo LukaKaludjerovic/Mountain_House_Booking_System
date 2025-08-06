@@ -6,8 +6,10 @@ import { OwnerComponent } from './owner/owner.component';
 import { AdminComponent } from './admin/admin.component';
 import { LoginAdminComponent } from './login-admin/login-admin.component';
 import { ChangePasswordComponent } from './change-password/change-password.component';
+import { HomeComponent } from './home/home.component';
 
 export const routes: Routes = [
+    {path: "", component: HomeComponent},
     {path: "login", component: LoginComponent},
     {path: "login-admin", component: LoginAdminComponent},
     {path: "register", component: RegisterComponent},
