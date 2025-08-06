@@ -1,62 +1,67 @@
 <div id="my-houses-container">
-    <h1>My houses</h1>
+    @if (this.houses.length) {
+        <h1>My houses</h1>
 
-    <table>
-        <tr>
-            <th>Name</th>
-            <th>Place</th>
-            <th>Facilities</th>
-            <th>Price (summer)</th>
-            <th>Price (winter)</th>
-            <th>Phone</th>
-            <th>Latitude</th>
-            <th>Longitude</th>
-            <th>Photos</th>
-        </tr>
-        @for (house of this.houses; track $index) {
+        <table>
             <tr>
-                <td>
-                    <input type="text" name="name" [(ngModel)]="house.name">
-                </td>
-                <td>
-                    <input type="text" name="place" [(ngModel)]="house.place">
-                </td>
-                <td>
-                    <input type="text" name="facilities" [(ngModel)]="house.facilities">
-                </td>
-                <td>
-                    <input type="text" name="summerPrice" [(ngModel)]="house.price.summer">
-                </td>
-                <td>
-                    <input type="text" name="winterPrice" [(ngModel)]="house.price.winter">
-                </td>
-                <td>
-                    <input type="text" name="phone" [(ngModel)]="house.phone">
-                </td>
-                <td>
-                    <input type="text" name="latitude" [(ngModel)]="house.location.latitude">
-                </td>
-                <td>
-                    <input type="text" name="longitude" [(ngModel)]="house.location.longitude">
-                </td>
-                <td>
-                    @if (house.photos.length) {
-                        x
-                    }
-                </td>
-                <td>
-                    <button (click)="delete(house)">
-                        Delete
-                    </button>
-                </td>
-                <td>
-                    <button (click)="update(house)">
-                        Update
-                    </button>
-                </td>
+                <th>Name</th>
+                <th>Place</th>
+                <th>Facilities</th>
+                <th>Price (summer)</th>
+                <th>Price (winter)</th>
+                <th>Phone</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+                <th>Photos</th>
             </tr>
-        }
-    </table>
+            @for (house of this.houses; track $index) {
+                <tr>
+                    <td>
+                        <input type="text" name="name" [(ngModel)]="house.name">
+                    </td>
+                    <td>
+                        <input type="text" name="place" [(ngModel)]="house.place">
+                    </td>
+                    <td>
+                        <input type="text" name="facilities" [(ngModel)]="house.facilities">
+                    </td>
+                    <td>
+                        <input type="text" name="summerPrice" [(ngModel)]="house.price.summer">
+                    </td>
+                    <td>
+                        <input type="text" name="winterPrice" [(ngModel)]="house.price.winter">
+                    </td>
+                    <td>
+                        <input type="text" name="phone" [(ngModel)]="house.phone">
+                    </td>
+                    <td>
+                        <input type="text" name="latitude" [(ngModel)]="house.location.latitude">
+                    </td>
+                    <td>
+                        <input type="text" name="longitude" [(ngModel)]="house.location.longitude">
+                    </td>
+                    <td>
+                        @if (house.photos.length) {
+                            x
+                        }
+                    </td>
+                    <td>
+                        <button (click)="delete(house)">
+                            Delete
+                        </button>
+                    </td>
+                    <td>
+                        <button (click)="update(house)">
+                            Update
+                        </button>
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+    @else {
+        <h4>You do not have any houses yet!</h4>
+    }
 
     <h1>Add new house</h1>
 

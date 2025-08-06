@@ -55,17 +55,18 @@ export class HouseController {
     };
 
     addHouse = async (req: express.Request, res: express.Response) => {
+        const owner = req.body.owner;
         const name = req.body.name;
 
         try {
-            const existingHouse = await House.findOne({name: name});
+            const existingHouse = await House.findOne({owner: owner, name: name});
             if(existingHouse){
-                return res.status(404).json({error: "House with this name already exists"});
+                return res.status(404).json({error: "You have already created house with the same name"});
             }
 
             const newHouse = new House({
-                owner: req.body.owner,
-                name: req.body.name,
+                owner: owner,
+                name: name,
                 place: req.body.place,
                 facilities: req.body.facilities,
                 price: req.body.price,

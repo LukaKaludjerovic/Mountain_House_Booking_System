@@ -59,15 +59,16 @@ class HouseController {
             }
         });
         this.addHouse = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            const owner = req.body.owner;
             const name = req.body.name;
             try {
-                const existingHouse = yield house_1.default.findOne({ name: name });
+                const existingHouse = yield house_1.default.findOne({ owner: owner, name: name });
                 if (existingHouse) {
-                    return res.status(404).json({ error: "House with this name already exists" });
+                    return res.status(404).json({ error: "You have already created house with the same name" });
                 }
                 const newHouse = new house_1.default({
-                    owner: req.body.owner,
-                    name: req.body.name,
+                    owner: owner,
+                    name: name,
                     place: req.body.place,
                     facilities: req.body.facilities,
                     price: req.body.price,
