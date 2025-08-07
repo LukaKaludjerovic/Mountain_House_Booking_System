@@ -3,29 +3,36 @@
 
     <div id="sort-actions">
         <label>
-            <input type="radio" name="sort" value="none" id="none" [(ngModel)]="sortOption" (change)="onSortChange($event)">
+            <input type="radio" name="sort" value="none" id="none" [(ngModel)]="sortOption" (ngModelChange)="onSortChange()">
             Default
         </label>
 
         <label>
-            <input type="radio" name="sort" value="nameAsc" id="nameAsc" [(ngModel)]="sortOption" (change)="onSortChange($event)">
+            <input type="radio" name="sort" value="nameAsc" id="nameAsc" [(ngModel)]="sortOption" (ngModelChange)="onSortChange()">
             Name &#8593;
         </label>
 
         <label>
-            <input type="radio" name="sort" value="nameDesc" id="nameDesc" [(ngModel)]="sortOption" (change)="onSortChange($event)">
+            <input type="radio" name="sort" value="nameDesc" id="nameDesc" [(ngModel)]="sortOption" (ngModelChange)="onSortChange()">
             Name &#8595;
         </label>
 
         <label>
-            <input type="radio" name="sort" value="placeAsc" id="placeAsc" [(ngModel)]="sortOption" (change)="onSortChange($event)">
+            <input type="radio" name="sort" value="placeAsc" id="placeAsc" [(ngModel)]="sortOption" (ngModelChange)="onSortChange()">
             Place &#8593;
         </label>
 
         <label>
-            <input type="radio" name="sort" value="placeDesc" id="placeDesc" [(ngModel)]="sortOption" (change)="onSortChange($event)">
+            <input type="radio" name="sort" value="placeDesc" id="placeDesc" [(ngModel)]="sortOption" (ngModelChange)="onSortChange()">
             Place &#8595;
         </label>
+    </div>
+
+    <div id="filter-actions">
+        Name:
+        <input type="text" name="name" [(ngModel)]="nameFilter" (ngModelChange)="onFilterChange()">
+        Place:
+        <input type="text" name="place" [(ngModel)]="placeFilter" (ngModelChange)="onFilterChange()">
     </div>
 
     <table>
@@ -37,7 +44,7 @@
                 <th>Stars</th>
             }
         </tr>
-        @for (house of this.houses; track $index) {
+        @for (house of this.filteredHouses; track $index) {
             <tr>
                 <td>{{house.name}}</td>
                 <td>{{house.place}}</td>

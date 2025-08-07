@@ -15,6 +15,7 @@ export class HousesComponent implements OnInit{
     this.houseService.getHouses().subscribe({
       next: houses => {
         this.houses = houses;
+        this.updateFilteredHouses();
       }
     })
 
@@ -24,30 +25,45 @@ export class HousesComponent implements OnInit{
   private houseService = inject(HouseService);
 
   houses: House[] = [];
+  filteredHouses: House[] = [];
   username: string = "";
   sortOption: string = "none";
+  nameFilter: string = "";
+  placeFilter: string = "";
 
   view(house: House){
     alert(house.name);
   };
 
-  onSortChange(event: any){
-    const value = event.target.value;
-
-    if(value == "nameAsc"){
-      this.houses.sort((a, b) => a.name.localeCompare(b.name));
-    }
-    else if(value == "nameDesc"){
-      this.houses.sort((a, b) => b.name.localeCompare(a.name));
-    }
-    else if(value == "placeAsc"){
-      this.houses.sort((a, b) => a.place.localeCompare(b.place));
-    }
-    else if(value == "placeDesc"){
-      this.houses.sort((a, b) => b.place.localeCompare(a.place));
-    }
-    else{
-      this.houses.sort((a, b) => a.id.localeCompare(b.id));
-    }
+  onSortChange(){
+    this.updateFilteredHouses();
   };
+
+  onFilterChange(){
+    this.updateFilteredHouses();
+  }
+
+  updateFilteredHouses(){
+    const nameFilterLower = this.nameFilter.toLowerCase();
+    const placeFilterLower = this.placeFilter.toLowerCase();
+
+    this.filteredHouses = this.houses.filter(house => 
+      house.name.toLowerCase().includes(nameFilterLower) &&
+      house.place.toLowerCase().includes(placeFilterLower)
+    )
+    .sort((a, b) => {
+      switch(this.sortOption){
+        case "nameAsc":
+          return a.name.localeCompare(b.name);
+        case "nameDesc":
+          return b.name.localeCompare(a.name);
+        case "placeAsc":
+          return a.place.localeCompare(b.place);
+        case "placeDesc":
+          return b.place.localeCompare(a.place);
+        default:
+          return a.id.localeCompare(b.id);
+      }
+    });
+  }
 }
