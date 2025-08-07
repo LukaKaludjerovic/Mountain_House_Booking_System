@@ -32,7 +32,8 @@ export class HousesComponent implements OnInit{
   placeFilter: string = "";
 
   view(house: House){
-    alert(house.name);
+    const url = `/house/${house.id}`;
+    window.open(url, "_blank");
   };
 
   onSortChange(){

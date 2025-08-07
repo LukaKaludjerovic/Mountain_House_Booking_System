@@ -1,0 +1,47 @@
+#house-container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 0 0 10px 0;
+    row-gap: 10px;
+    min-height: calc(100vh - 60px);
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+#house-info {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+#house-details, #house-map {
+  flex: 1; 
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#house-map {
+  background-color: #f0f0f0; 
+  text-align: center;
+  height: 300px; 
+  width: 100%;
+  flex: 1 1 400px;
+  border: 1px solid #ccc;
+}
+
+.field {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+  border-bottom: 1px dotted black;
+}
+
+.field b {
+  width: 140px;
+  font-weight: 600;
+  flex-shrink: 0;
+}

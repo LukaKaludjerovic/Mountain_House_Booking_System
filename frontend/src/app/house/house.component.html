@@ -1,0 +1,29 @@
+<div id="house-container">
+    <div id="house-info">
+        <div id="house-details">
+            <div class="field">
+                <b>Name:</b> {{house.name}}
+            </div>
+            <div class="field">
+                <b>Place:</b> {{house.place}}
+            </div>
+            <div class="field">
+                <b>Facilities:</b> {{house.facilities}}
+            </div>
+            <div class="field">
+                <b>Price (summer):</b> {{house.price.summer}}
+            </div>
+            <div class="field">
+                <b>Price (winter):</b> {{house.price.winter}}
+            </div>
+            <div class="field">
+                <b>Phone:</b> {{house.phone}}
+            </div>
+            <div class="field">
+                <b>Photos:</b> <button (click)="viewPhotos(house)">View photos</button>
+            </div>
+        </div>
+
+        <div id="house-map"></div>
+    </div>
+</div>
