@@ -26,4 +26,87 @@
 
         <div id="house-map" #mapContainer></div>
     </div>
+
+    <h1>Book stay at {{house.name}}</h1>
+
+    <div id="house-reservation">
+        @if (this.reservationPhase == 1) {
+            <div class="reservation-field">
+                Start date: 
+                <div class="spacer"></div>
+                <input type="date" name="startDate">
+            </div>
+            <div class="reservation-field">
+                End date: 
+                <div class="spacer"></div>
+                <input type="date" name="endDate">
+            </div>
+            <div class="reservation-field">
+                Number of adults: 
+                <div class="spacer"></div>
+                <input type="number" name="adults">
+            </div>
+            <div class="reservation-field">
+                Number of children: 
+                <div class="spacer"></div>
+                <input type="number" name="kids">
+            </div>
+
+            <div class="reservation-field">
+                <button (click)="proceedToPayment()">
+                    Proceed to payment
+                </button>
+            </div>
+        }
+        @else {
+            <div class="reservation-field">
+                Start date: 
+                <div class="spacer"></div>
+                N/A
+            </div>
+            <div class="reservation-field">
+                End date: 
+                <div class="spacer"></div>
+                N/A
+            </div>
+            <div class="reservation-field">
+                Number of adults: 
+                <div class="spacer"></div>
+                N/A
+            </div>
+            <div class="reservation-field">
+                Number of children: 
+                <div class="spacer"></div>
+                N/A
+            </div>
+            <div class="reservation-field">
+                Price: 
+                <div class="spacer"></div>
+                will be calculated
+            </div>
+            <div class="reservation-field">
+                Credit card number: 
+                <div class="spacer"></div>
+                <input type="text" name="creditCard">
+            </div>
+            <div class="reservation-field">
+                Additional requests: 
+                <div class="spacer"></div>
+                <textarea name="requests" maxlength="500"></textarea>
+            </div>
+            <div id="actions">
+                <button (click)="backToReservation()">
+                    Back to date selection
+                </button>
+                <button (click)="reserve()">
+                    Reserve
+                </button>
+            </div>
+        }
+        @if (this.errorMessage) {
+            <div class="reservation-field" id="error">
+                {{errorMessage}}
+            </div>
+        }
+    </div>
 </div>

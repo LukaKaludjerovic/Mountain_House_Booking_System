@@ -41,10 +41,24 @@ export class HouseComponent implements OnInit{
 
   house: House = new House();
   map: L.Map | undefined;
+  reservationPhase: number = 1;
+  errorMessage: string = "";
 
   viewPhotos(house: House){
     const url = `/house/${house.id}/photos?editable=false`;
     window.open(url, "_blank");
+  }
+
+  proceedToPayment(){
+    this.reservationPhase = 2;
+  }
+
+  backToReservation(){
+    this.reservationPhase = 1;
+  }
+
+  reserve(){
+    window.close();
   }
 
   private tryInitializeMap(): void {
