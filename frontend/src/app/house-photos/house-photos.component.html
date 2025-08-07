@@ -5,7 +5,7 @@
         <div class="field">
             Add photos:
             <div class="spacer"></div>
-            <input type="file" name="photos" #fileInput accept="image/jpeg image/png" multiple (change)="onFilesSelected($event)">
+            <input type="file" name="photos" #fileInput accept="image/jpeg, image/png" multiple (change)="onFilesSelected($event)">
         </div>
 
         <div class="error">

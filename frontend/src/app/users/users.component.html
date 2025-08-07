@@ -28,7 +28,7 @@
                         <img src="default-avatar.jpg" alt="">
                     }
 
-                    <input type="file" name="profile-photo" #fileInput accept="image/jpeg image/png" (change)="onFileSelected($event, user)" style="display: none;">
+                    <input type="file" name="profile-photo" #fileInput accept="image/jpeg, image/png" (change)="onFileSelected($event, user)" style="display: none;">
                 </td>
                 <td>
                     <input type="text" name="firstName" [(ngModel)]="user.firstName">

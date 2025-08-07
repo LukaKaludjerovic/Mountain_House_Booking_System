@@ -108,7 +108,7 @@ export class MyHousesComponent implements OnInit{
   }
 
   viewPhotos(house: House){
-    const url = `/house/${house.id}/photos?editable=true`;
+    const url = `/house/${house.id}/photos`;
     window.open(url, "_blank");
   }
 

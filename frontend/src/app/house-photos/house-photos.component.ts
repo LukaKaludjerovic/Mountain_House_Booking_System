@@ -19,16 +19,20 @@ export class HousePhotosComponent implements OnInit{
       return;
     }
 
-    const editable = this.route.snapshot.queryParamMap.get("editable");
-    if(editable){
-      this.editable = editable == "true";
-    }
+    const username = localStorage.getItem("username");
+    const type = localStorage.getItem("type");
 
     this.houseService.getHouse(houseId).subscribe({
       next: house => {
         this.house = house;
+        
+        if(username && type){
+          this.editable = username == this.house.owner && type == "owner";
+        }
       }
     })
+
+    
   };
 
   private route = inject(ActivatedRoute);

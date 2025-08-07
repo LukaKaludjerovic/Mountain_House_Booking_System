@@ -23,7 +23,7 @@ export class AllHousesComponent implements OnInit{
   houses: House[] = [];
 
   viewPhotos(house: House){
-    const url = `/house/${house.id}/photos?editable=false`;
+    const url = `/house/${house.id}/photos`;
     window.open(url, "_blank");
   };
 

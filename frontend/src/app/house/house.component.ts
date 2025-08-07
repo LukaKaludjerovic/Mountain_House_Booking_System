@@ -45,7 +45,7 @@ export class HouseComponent implements OnInit{
   errorMessage: string = "";
 
   viewPhotos(house: House){
-    const url = `/house/${house.id}/photos?editable=false`;
+    const url = `/house/${house.id}/photos`;
     window.open(url, "_blank");
   }
 
