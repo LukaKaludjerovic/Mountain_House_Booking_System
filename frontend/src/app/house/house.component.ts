@@ -3,6 +3,11 @@ import { ActivatedRoute } from '@angular/router';
 import { HouseService } from '../services/house.service';
 import { House } from '../models/House';
 import * as L from 'leaflet';
+import { User } from '../models/User';
+import { UserService } from '../services/user.service';
+import { FormsModule } from '@angular/forms';
+import { Reservation } from '../models/Reservation';
+import { ReservationService } from '../services/reservation.service';
 
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 
@@ -15,7 +20,7 @@ L.Icon.Default.mergeOptions({
 @Component({
   selector: 'app-house',
   standalone: true,
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './house.component.html',
   styleUrl: './house.component.css'
 })
@@ -34,23 +39,65 @@ export class HouseComponent implements OnInit{
         this.tryInitializeMap();
       }
     });
+
+    const username = localStorage.getItem("username");
+    if (!username){
+      return;
+    }
+
+    this.userService.getUser(username).subscribe({
+      next: user => {
+        this.user = user;
+      }
+    });
   };
 
   private route = inject(ActivatedRoute);
   private houseService = inject(HouseService);
+  private userService = inject(UserService);
+  private reservationService = inject(ReservationService);
 
   house: House = new House();
   map: L.Map | undefined;
   reservationPhase: number = 1;
   errorMessage: string = "";
+  user: User = new User();
+  reservation: Reservation = new Reservation();
 
   viewPhotos(house: House){
     const url = `/house/${house.id}/photos`;
     window.open(url, "_blank");
   }
 
+  calculatePrice(){
+    const now = new Date();
+    const month = now.getMonth();
+    const rate = month >= 4 && month <= 7 ? parseInt(this.house.price.summer) : parseInt(this.house.price.winter);
+    const startDate = new Date(this.reservation.startDate);
+    const endDate = new Date(this.reservation.endDate);
+    const nights = (endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24);
+    this.reservation.price = rate * nights;
+  }
+
   proceedToPayment(){
+    if (!this.reservation.startDate || !this.reservation.endDate){
+      this.errorMessage = "You must enter start and end dates";
+      return;
+    }
+
+    if (this.reservation.startDate >= this.reservation.endDate){
+      this.errorMessage = "Minimum stay is one night";
+      return;
+    }
+
+    if (this.reservation.numberOfAdults + this.reservation.numberOfChildren == 0){
+      this.errorMessage = "At least one guest is mandatory";
+      return;
+    }
+
+    this.calculatePrice();
     this.reservationPhase = 2;
+    this.errorMessage = "";
   }
 
   backToReservation(){
@@ -58,7 +105,104 @@ export class HouseComponent implements OnInit{
   }
 
   reserve(){
-    window.close();
+    this.errorMessage = "";
+  
+    if (!this.user.creditCard){
+      this.errorMessage = "Credit card number must be filled in";
+      return;
+    }
+
+    if (!this.validateCreditCard()){
+      return;
+    }
+
+    this.reservation.house = this.house.id;
+    this.reservation.owner = this.user.username;
+    this.reservation.status = "created";
+    
+    this.reservationService.createReservation(this.reservation).subscribe({
+      next: reservation => {
+        alert("Reservation successful");
+        window.close();
+      },
+      error: error => {
+        if (error.status == "403"){
+          this.errorMessage = error.error.error;
+        }
+      }
+    });
+  }
+
+  getCardIcon(){
+    if(!this.user.creditCard){
+      return null;
+    }
+
+    const prefixes = {
+      diners: [/^300/, /^301/, /^302/, /^303/, /^36/, /^38/],
+      mastercard: [/^51/, /^52/, /^53/, /^54/, /^55/],
+      visa: [/^4539/, /^4556/, /^4916/, /^4532/, /^4929/, /^4485/, /^4716/]
+    };
+
+    for(const pattern of prefixes.diners){
+      if(pattern.test(this.user.creditCard)){
+        return "diners.png";
+      }
+    }
+
+    for(const pattern of prefixes.mastercard){
+      if(pattern.test(this.user.creditCard)){
+        return "mastercard.png";
+      }
+    }
+
+    for(const pattern of prefixes.visa){
+      if(pattern.test(this.user.creditCard)){
+        return "visa.png";
+      }
+    }
+
+    return null;
+  }
+
+  private validateCreditCard(){
+    const prefixes = {
+      diners: [/^300/, /^301/, /^302/, /^303/, /^36/, /^38/],
+      mastercard: [/^51/, /^52/, /^53/, /^54/, /^55/],
+      visa: [/^4539/, /^4556/, /^4916/, /^4532/, /^4929/, /^4485/, /^4716/]
+    };
+
+    for(const pattern of prefixes.diners){
+      if(pattern.test(this.user.creditCard)){
+        if(this.user.creditCard.length != 15){
+          this.errorMessage = "Diners card must have 15 digits";
+          return false;
+        }
+        return true;
+      }
+    }
+
+    for(const pattern of prefixes.mastercard){
+      if(pattern.test(this.user.creditCard)){
+        if(this.user.creditCard.length != 16){
+          this.errorMessage = "Master card must have 16 digits";
+          return false;
+        }
+        return true;
+      }
+    }
+
+    for(const pattern of prefixes.visa){
+      if(pattern.test(this.user.creditCard)){
+        if(this.user.creditCard.length != 16){
+          this.errorMessage = "Visa card must have 16 digits";
+          return false;
+        }
+        return true;
+      }
+    }
+
+    return false;
   }
 
   private tryInitializeMap(): void {

@@ -11,10 +11,10 @@
                 <b>Facilities:</b> {{house.facilities}}
             </div>
             <div class="field">
-                <b>Price (summer):</b> {{house.price.summer}}
+                <b>Price (summer):</b> &euro;{{house.price.summer}}
             </div>
             <div class="field">
-                <b>Price (winter):</b> {{house.price.winter}}
+                <b>Price (winter):</b> &euro;{{house.price.winter}}
             </div>
             <div class="field">
                 <b>Phone:</b> {{house.phone}}
@@ -34,22 +34,22 @@
             <div class="reservation-field">
                 Start date: 
                 <div class="spacer"></div>
-                <input type="date" name="startDate">
+                <input type="date" name="startDate" [(ngModel)]="reservation.startDate">
             </div>
             <div class="reservation-field">
                 End date: 
                 <div class="spacer"></div>
-                <input type="date" name="endDate">
+                <input type="date" name="endDate" [(ngModel)]="reservation.endDate">
             </div>
             <div class="reservation-field">
                 Number of adults: 
                 <div class="spacer"></div>
-                <input type="number" name="adults">
+                <input type="number" name="adults" [(ngModel)]="reservation.numberOfAdults">
             </div>
             <div class="reservation-field">
                 Number of children: 
                 <div class="spacer"></div>
-                <input type="number" name="kids">
+                <input type="number" name="kids" [(ngModel)]="reservation.numberOfChildren">
             </div>
 
             <div class="reservation-field">
@@ -62,37 +62,43 @@
             <div class="reservation-field">
                 Start date: 
                 <div class="spacer"></div>
-                N/A
+                {{reservation.startDate}}
             </div>
             <div class="reservation-field">
                 End date: 
                 <div class="spacer"></div>
-                N/A
+                {{reservation.endDate}}
             </div>
             <div class="reservation-field">
                 Number of adults: 
                 <div class="spacer"></div>
-                N/A
+                {{reservation.numberOfAdults}}
             </div>
             <div class="reservation-field">
                 Number of children: 
                 <div class="spacer"></div>
-                N/A
+                {{reservation.numberOfChildren}}
             </div>
             <div class="reservation-field">
                 Price: 
                 <div class="spacer"></div>
-                will be calculated
+                &euro;{{reservation.price}}
             </div>
             <div class="reservation-field">
                 Credit card number: 
                 <div class="spacer"></div>
-                <input type="text" name="creditCard">
+                
+                @if (user.creditCard) {
+                    <img height="20px" [src]="getCardIcon()">
+                }
+
+                <div class="spacer"></div>
+                <input type="text" name="creditCard" [(ngModel)]="user.creditCard">
             </div>
             <div class="reservation-field">
                 Additional requests: 
                 <div class="spacer"></div>
-                <textarea name="requests" maxlength="500"></textarea>
+                <textarea name="requests" maxlength="500" [(ngModel)]="reservation.additionalRequests"></textarea>
             </div>
             <div id="actions">
                 <button (click)="backToReservation()">
