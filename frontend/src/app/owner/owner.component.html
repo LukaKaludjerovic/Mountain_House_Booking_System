@@ -7,9 +7,12 @@
             Reservations
         </div>
         <div class="navbar-option" [class]="{'selected': selectedTabIndex == 2}" (click)="changeTabIndex(2)">
-            My Houses
+            Calendar
         </div>
         <div class="navbar-option" [class]="{'selected': selectedTabIndex == 3}" (click)="changeTabIndex(3)">
+            My Houses
+        </div>
+        <div class="navbar-option" [class]="{'selected': selectedTabIndex == 4}" (click)="changeTabIndex(4)">
             Statistics
         </div>
     </div>
@@ -19,16 +22,20 @@
     @if (selectedTabIndex == 0) {
         <app-profile />
     }
-    
-    @if (selectedTabIndex == 1) {
-        RESERVATIONS PAGE
-    }
 
+    @if (selectedTabIndex == 1) {
+        <app-reservations />
+    }
+    
     @if (selectedTabIndex == 2) {
-        <app-my-houses />
+        <app-reservations-calendar />
     }
 
     @if (selectedTabIndex == 3) {
+        <app-my-houses />
+    }
+
+    @if (selectedTabIndex == 4) {
         STATISTICS
     }
 

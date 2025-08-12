@@ -1,0 +1,17 @@
+#reservations-container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    row-gap: 10px;
+    box-sizing: border-box;
+}
+
+table {
+    width: auto;
+}
+
+th, td {
+    text-align: center;
+    padding: 8px;
+    border: 1px solid #ccc;
+}

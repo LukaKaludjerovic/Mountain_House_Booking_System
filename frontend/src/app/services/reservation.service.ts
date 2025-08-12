@@ -15,11 +15,27 @@ export class ReservationService {
     return this.http.post<Reservation>(`${this.baseUrl}/create`, reservation);
   }
 
-  getReservations(username: string){
-    return this.http.get<Reservation[]>(`${this.baseUrl}/getAll/${username}`);
+  getReservationsForTourist(username: string){
+    return this.http.get<Reservation[]>(`${this.baseUrl}/getAllTourist/${username}`);
+  }
+
+  getReservationsForOwner(username: string){
+    return this.http.get<Reservation[]>(`${this.baseUrl}/getAllOwner/${username}`);
   }
 
   cancelReservation(id: string){
     return this.http.put<Reservation>(`${this.baseUrl}/cancel/${id}`, {});
+  }
+
+  acceptReservation(id: string){
+    return this.http.put<Reservation>(`${this.baseUrl}/accept/${id}`, {});
+  }
+
+  declineReservation(id: string, reason: string){
+    const data = {
+      reason: reason
+    };
+
+    return this.http.put<Reservation>(`${this.baseUrl}/decline/${id}`, data);
   }
 }

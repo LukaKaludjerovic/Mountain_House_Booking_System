@@ -20,7 +20,7 @@ export class MyReservationsComponent implements OnInit{
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    this.reservationsService.getReservations(username).subscribe({
+    this.reservationsService.getReservationsForTourist(username).subscribe({
       next: reservations => {
         this.futureReservations = reservations.filter(r => {
           const start = new Date(r.startDate);
@@ -33,7 +33,7 @@ export class MyReservationsComponent implements OnInit{
             start.setHours(0, 0, 0, 0);
             return start < today;
           })
-          .sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime());
+          .sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime());
       }
     })
   }

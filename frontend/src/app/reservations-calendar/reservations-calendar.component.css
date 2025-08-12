@@ -1,0 +1,4 @@
+full-calendar {
+  display: block; 
+  width: calc(100vw - 100px);
+}

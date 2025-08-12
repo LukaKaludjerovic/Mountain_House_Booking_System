@@ -4,6 +4,7 @@ export class Reservation {
     houseId: string = "";
     houseName: string = "";
     housePlace: string = "";
+    houseOwner: string = "";
     startDate: Date = new Date();
     endDate: Date = new Date();
     numberOfAdults: number = 0;
@@ -11,4 +12,5 @@ export class Reservation {
     price: number = 0;
     additionalRequests: string = "";
     status: string = "";
+    reason: string = "";
 };

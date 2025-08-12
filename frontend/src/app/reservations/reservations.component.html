@@ -1,0 +1,33 @@
+<div id="reservations-container">
+    <h1>Pending reservations</h1>
+
+    @if (this.reservations.length) {
+        <table>
+            <tr>
+                <th>House name</th>
+                <th>Start date</th>
+                <th>End date</th>
+            </tr>
+            @for (reservation of this.reservations; track $index) {
+                <tr>
+                    <td>{{reservation.houseName}}</td>
+                    <td>{{reservation.startDate | date: "yyyy-MM-dd"}}</td>
+                    <td>{{reservation.endDate | date: "yyyy-MM-dd"}}</td>
+                    <td>
+                        <button (click)="accept(reservation)">
+                            Accept
+                        </button>
+                    </td>
+                    <td>
+                        <button (click)="decline(reservation)">
+                            Decline
+                        </button>
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+    @else {
+        <h3>You don't have any pending reservations</h3>
+    }
+</div>

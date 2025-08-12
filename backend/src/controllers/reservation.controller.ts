@@ -27,13 +27,15 @@ export class ReservationController {
                 houseId: req.body.houseId,
                 houseName: req.body.houseName,
                 housePlace: req.body.housePlace,
+                houseOwner: req.body.houseOwner,
                 startDate: req.body.startDate,
                 endDate: req.body.endDate,
                 numberOfAdults: req.body.numberOfAdults,
                 numberOfChildren: req.body.numberOfChildren,
                 price: req.body.price,
                 additionalRequests: req.body.additionalRequests,
-                status: "active"
+                status: "created",
+                reason: ""
             });
 
             const allReservations = await Reservation.find({});
@@ -46,11 +48,23 @@ export class ReservationController {
         }
     };
 
-    getAll = async (req: express.Request, res: express.Response) => {
+    getAllTourist = async (req: express.Request, res: express.Response) => {
         const username = req.params.username;
 
         try {
-            const reservations = await Reservation.find({owner: username, status: "active"});
+            const reservations = await Reservation.find({owner: username, status: {$in: ["created", "accepted"]}});
+
+            return res.json(reservations);
+        } catch (error) {
+            return res.status(500).json(error);
+        }
+    };
+
+    getAllOwner = async (req: express.Request, res: express.Response) => {
+        const username = req.params.username;
+
+        try {
+            const reservations = await Reservation.find({houseOwner: username, status: {$in: ["created", "accepted"]}});
 
             return res.json(reservations);
         } catch (error) {
@@ -65,6 +79,42 @@ export class ReservationController {
             const updatedReservation = await Reservation.findOneAndUpdate(
                 {id: id},
                 {status: "cancelled"},
+                {new: true}
+            );
+
+            return res.json(updatedReservation);
+        } catch (error) {
+            return res.status(500).json(error);
+        }
+    };
+
+    acceptReservation = async (req: express.Request, res: express.Response) => {
+        const id = req.params.id;
+
+        try {
+            const updatedReservation = await Reservation.findOneAndUpdate(
+                {id: id},
+                {status: "accepted"},
+                {new: true}
+            );
+
+            return res.json(updatedReservation);
+        } catch (error) {
+            return res.status(500).json(error);
+        }
+    };
+
+    declineReservation = async (req: express.Request, res: express.Response) => {
+        const id = req.params.id;
+        const reason = req.body.reason;
+
+        try {
+            const updatedReservation = await Reservation.findOneAndUpdate(
+                {id: id},
+                {
+                    status: "declined",
+                    reason: reason
+                },
                 {new: true}
             );
 

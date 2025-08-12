@@ -135,6 +135,7 @@ export class HouseComponent implements OnInit{
     this.reservation.houseId = this.house.id;
     this.reservation.houseName = this.house.name;
     this.reservation.housePlace = this.house.place;
+    this.reservation.houseOwner = this.house.owner;
     this.reservation.owner = this.user.username;
     
     this.reservationService.createReservation(this.reservation).subscribe({
