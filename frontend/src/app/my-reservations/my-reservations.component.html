@@ -1,0 +1,60 @@
+<div id="my-reservations-container">
+    <h1>Future reservations</h1>
+
+    @if (this.futureReservations.length) {
+        <table>
+            <tr>
+                <th>Start date</th>
+                <th>End date</th>
+                <th>House name</th>
+                <th>House location</th>
+            </tr>
+            @for (reservation of this.futureReservations; track $index) {
+                <tr>
+                    <td>{{reservation.startDate | date: "yyyy-MM-dd"}}</td>
+                    <td>{{reservation.endDate | date: "yyyy-MM-dd"}}</td>
+                    <td>{{reservation.houseName}}</td>
+                    <td>{{reservation.housePlace}}</td>
+                    <td>
+                        @if (this.canBeCancelled(reservation)) {
+                            <button (click)="cancel(reservation)">
+                                Cancel
+                            </button>
+                        }
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+    @else {
+        <h3>You don't have any pending reservations</h3>
+    }
+
+    <h1>Past reservations</h1>
+
+    @if (this.pastReservations.length) {
+        <table>
+            <tr>
+                <th>Start date</th>
+                <th>End date</th>
+                <th>House name</th>
+                <th>House location</th>
+                <th>Comment</th>
+                <th>Rating</th>
+            </tr>
+            @for (reservation of this.pastReservations; track $index) {
+                <tr>
+                    <td>{{reservation.startDate | date: "yyyy-MM-dd"}}</td>
+                    <td>{{reservation.endDate | date: "yyyy-MM-dd"}}</td>
+                    <td>{{reservation.houseName}}</td>
+                    <td>{{reservation.housePlace}}</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            }
+        </table>
+    }
+    @else {
+        <h3>You don't have any past reservations</h3>
+    }
+</div>

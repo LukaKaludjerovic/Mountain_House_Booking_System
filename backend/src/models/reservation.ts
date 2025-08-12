@@ -5,7 +5,9 @@ const Schema = mongoose.Schema;
 const Reservation = new Schema({
     id: {type: String},
     owner: {type: String},
-    house: {type: String},
+    houseId: {type: String},
+    houseName: {type: String},
+    housePlace: {type: String},
     startDate: {type: Date},
     endDate: {type: Date},
     numberOfAdults: {type: Number},

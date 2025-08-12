@@ -70,13 +70,29 @@ export class HouseComponent implements OnInit{
   }
 
   calculatePrice(){
-    const now = new Date();
-    const month = now.getMonth();
-    const rate = month >= 4 && month <= 7 ? parseInt(this.house.price.summer) : parseInt(this.house.price.winter);
+    const summerRate = parseInt(this.house.price.summer);
+    const winterRate = parseInt(this.house.price.winter);
+
     const startDate = new Date(this.reservation.startDate);
     const endDate = new Date(this.reservation.endDate);
-    const nights = (endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24);
-    this.reservation.price = rate * nights;
+
+    let totalPrice = 0;
+    let currentDate = new Date(startDate);
+
+    while (currentDate < endDate){
+      const month = currentDate.getMonth();
+
+      if (month >= 4 && month <= 7) {
+        totalPrice += summerRate;
+      }
+      else {
+        totalPrice += winterRate;
+      }
+
+      currentDate.setDate(currentDate.getDate() + 1);
+    }
+
+    this.reservation.price = totalPrice;
   }
 
   proceedToPayment(){
@@ -116,9 +132,10 @@ export class HouseComponent implements OnInit{
       return;
     }
 
-    this.reservation.house = this.house.id;
+    this.reservation.houseId = this.house.id;
+    this.reservation.houseName = this.house.name;
+    this.reservation.housePlace = this.house.place;
     this.reservation.owner = this.user.username;
-    this.reservation.status = "created";
     
     this.reservationService.createReservation(this.reservation).subscribe({
       next: reservation => {

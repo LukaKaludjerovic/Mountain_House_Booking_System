@@ -2,11 +2,12 @@ import { Component, inject, OnInit } from '@angular/core';
 import { ProfileComponent } from "../profile/profile.component";
 import { Router } from '@angular/router';
 import { HousesComponent } from "../houses/houses.component";
+import { MyReservationsComponent } from "../my-reservations/my-reservations.component";
 
 @Component({
   selector: 'app-tourist',
   standalone: true,
-  imports: [ProfileComponent, HousesComponent],
+  imports: [ProfileComponent, HousesComponent, MyReservationsComponent],
   templateUrl: './tourist.component.html',
   styleUrl: './tourist.component.css'
 })

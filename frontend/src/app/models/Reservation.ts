@@ -1,7 +1,9 @@
 export class Reservation {
     id: string = "";
     owner: string = "";
-    house: string = "";
+    houseId: string = "";
+    houseName: string = "";
+    housePlace: string = "";
     startDate: Date = new Date();
     endDate: Date = new Date();
     numberOfAdults: number = 0;

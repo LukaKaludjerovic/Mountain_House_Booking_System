@@ -17,13 +17,13 @@ const reservation_1 = __importDefault(require("../models/reservation"));
 class ReservationController {
     constructor() {
         this.createReservation = (req, res) => __awaiter(this, void 0, void 0, function* () {
-            const house = req.body.house;
+            const houseId = req.body.houseId;
             const startDate = req.body.startDate;
             const endDate = req.body.endDate;
             const start = new Date(startDate);
             const end = new Date(endDate);
             try {
-                const existingReservations = yield reservation_1.default.find({ house: house });
+                const existingReservations = yield reservation_1.default.find({ houseId: houseId, status: "active" });
                 const conflicts = existingReservations.some(r => {
                     const existingStart = new Date(r.startDate);
                     const existingEnd = new Date(r.endDate);
@@ -34,19 +34,41 @@ class ReservationController {
                 }
                 const newReservation = new reservation_1.default({
                     owner: req.body.owner,
-                    house: req.body.house,
+                    houseId: req.body.houseId,
+                    houseName: req.body.houseName,
+                    housePlace: req.body.housePlace,
                     startDate: req.body.startDate,
                     endDate: req.body.endDate,
                     numberOfAdults: req.body.numberOfAdults,
                     numberOfChildren: req.body.numberOfChildren,
                     price: req.body.price,
                     additionalRequests: req.body.additionalRequests,
-                    status: req.body.status
+                    status: "active"
                 });
                 const allReservations = yield reservation_1.default.find({});
                 newReservation.id = (allReservations.length + 1).toString();
                 yield newReservation.save();
                 return res.json(newReservation);
+            }
+            catch (error) {
+                return res.status(500).json(error);
+            }
+        });
+        this.getAll = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            const username = req.params.username;
+            try {
+                const reservations = yield reservation_1.default.find({ owner: username, status: "active" });
+                return res.json(reservations);
+            }
+            catch (error) {
+                return res.status(500).json(error);
+            }
+        });
+        this.cancelReservation = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            const id = req.params.id;
+            try {
+                const updatedReservation = yield reservation_1.default.findOneAndUpdate({ id: id }, { status: "cancelled" }, { new: true });
+                return res.json(updatedReservation);
             }
             catch (error) {
                 return res.status(500).json(error);

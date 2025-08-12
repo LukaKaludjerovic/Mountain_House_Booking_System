@@ -14,4 +14,12 @@ export class ReservationService {
   createReservation(reservation: Reservation){
     return this.http.post<Reservation>(`${this.baseUrl}/create`, reservation);
   }
+
+  getReservations(username: string){
+    return this.http.get<Reservation[]>(`${this.baseUrl}/getAll/${username}`);
+  }
+
+  cancelReservation(id: string){
+    return this.http.put<Reservation>(`${this.baseUrl}/cancel/${id}`, {});
+  }
 }
