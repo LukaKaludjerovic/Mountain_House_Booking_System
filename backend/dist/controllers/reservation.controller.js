@@ -23,7 +23,7 @@ class ReservationController {
             const start = new Date(startDate);
             const end = new Date(endDate);
             try {
-                const existingReservations = yield reservation_1.default.find({ houseId: houseId, status: "active" });
+                const existingReservations = yield reservation_1.default.find({ houseId: houseId, status: { $in: ["active", "created"] } });
                 const conflicts = existingReservations.some(r => {
                     const existingStart = new Date(r.startDate);
                     const existingEnd = new Date(r.endDate);
@@ -34,10 +34,7 @@ class ReservationController {
                 }
                 const newReservation = new reservation_1.default({
                     owner: req.body.owner,
-                    houseId: req.body.houseId,
-                    houseName: req.body.houseName,
-                    housePlace: req.body.housePlace,
-                    houseOwner: req.body.houseOwner,
+                    house: req.body.house,
                     startDate: req.body.startDate,
                     endDate: req.body.endDate,
                     numberOfAdults: req.body.numberOfAdults,
@@ -45,7 +42,8 @@ class ReservationController {
                     price: req.body.price,
                     additionalRequests: req.body.additionalRequests,
                     status: "created",
-                    reason: ""
+                    reason: "",
+                    createdAt: new Date()
                 });
                 const allReservations = yield reservation_1.default.find({});
                 newReservation.id = (allReservations.length + 1).toString();
@@ -69,7 +67,7 @@ class ReservationController {
         this.getAllOwner = (req, res) => __awaiter(this, void 0, void 0, function* () {
             const username = req.params.username;
             try {
-                const reservations = yield reservation_1.default.find({ houseOwner: username, status: { $in: ["created", "accepted"] } });
+                const reservations = yield reservation_1.default.find({ "house.owner": username, status: { $in: ["created", "accepted"] } });
                 return res.json(reservations);
             }
             catch (error) {
@@ -105,6 +103,29 @@ class ReservationController {
                     reason: reason
                 }, { new: true });
                 return res.json(updatedReservation);
+            }
+            catch (error) {
+                return res.status(500).json(error);
+            }
+        });
+        this.getNumber = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            const now = new Date();
+            const last24h = new Date(now);
+            last24h.setDate(last24h.getDate() - 1);
+            const last7d = new Date(now);
+            last7d.setDate(last7d.getDate() - 7);
+            const last30d = new Date(now);
+            last30d.setDate(last30d.getDate() - 30);
+            try {
+                const count24h = yield reservation_1.default.countDocuments({ createdAt: { $gte: last24h } });
+                const count7d = yield reservation_1.default.countDocuments({ createdAt: { $gte: last7d } });
+                const count30d = yield reservation_1.default.countDocuments({ createdAt: { $gte: last30d } });
+                const result = {
+                    reservations24Hours: count24h,
+                    reservations7Days: count7d,
+                    reservations30Days: count30d
+                };
+                return res.json(result);
             }
             catch (error) {
                 return res.status(500).json(error);

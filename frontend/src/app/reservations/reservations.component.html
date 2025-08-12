@@ -10,7 +10,7 @@
             </tr>
             @for (reservation of this.reservations; track $index) {
                 <tr>
-                    <td>{{reservation.houseName}}</td>
+                    <td>{{reservation.house.name}}</td>
                     <td>{{reservation.startDate | date: "yyyy-MM-dd"}}</td>
                     <td>{{reservation.endDate | date: "yyyy-MM-dd"}}</td>
                     <td>

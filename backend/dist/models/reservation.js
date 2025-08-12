@@ -8,10 +8,12 @@ const Schema = mongoose_1.default.Schema;
 const Reservation = new Schema({
     id: { type: String },
     owner: { type: String },
-    houseId: { type: String },
-    houseName: { type: String },
-    housePlace: { type: String },
-    houseOwner: { type: String },
+    house: {
+        id: { type: String },
+        name: { type: String },
+        place: { type: String },
+        owner: { type: String }
+    },
     startDate: { type: Date },
     endDate: { type: Date },
     numberOfAdults: { type: Number },
@@ -19,6 +21,7 @@ const Reservation = new Schema({
     price: { type: Number },
     additionalRequests: { type: String },
     status: { type: String },
-    reason: { type: String }
+    reason: { type: String },
+    createdAt: { type: Date }
 }, { versionKey: false });
 exports.default = mongoose_1.default.model("Reservation", Reservation, "reservations");

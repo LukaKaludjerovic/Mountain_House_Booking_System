@@ -10,7 +10,7 @@ export class ReservationController {
         const end = new Date(endDate);
 
         try {
-            const existingReservations = await Reservation.find({houseId: houseId, status: "active"});
+            const existingReservations = await Reservation.find({houseId: houseId, status: {$in: ["active", "created"]}});
 
             const conflicts = existingReservations.some(r => {
                 const existingStart = new Date(r.startDate!);
@@ -24,10 +24,7 @@ export class ReservationController {
 
             const newReservation = new Reservation({
                 owner: req.body.owner,
-                houseId: req.body.houseId,
-                houseName: req.body.houseName,
-                housePlace: req.body.housePlace,
-                houseOwner: req.body.houseOwner,
+                house: req.body.house,
                 startDate: req.body.startDate,
                 endDate: req.body.endDate,
                 numberOfAdults: req.body.numberOfAdults,
@@ -35,7 +32,8 @@ export class ReservationController {
                 price: req.body.price,
                 additionalRequests: req.body.additionalRequests,
                 status: "created",
-                reason: ""
+                reason: "",
+                createdAt: new Date()
             });
 
             const allReservations = await Reservation.find({});
@@ -64,7 +62,7 @@ export class ReservationController {
         const username = req.params.username;
 
         try {
-            const reservations = await Reservation.find({houseOwner: username, status: {$in: ["created", "accepted"]}});
+            const reservations = await Reservation.find({"house.owner": username, status: {$in: ["created", "accepted"]}});
 
             return res.json(reservations);
         } catch (error) {
@@ -123,4 +121,33 @@ export class ReservationController {
             return res.status(500).json(error);
         }
     };
+
+    getNumber = async (req: express.Request, res: express.Response) => {
+        const now = new Date();
+
+        const last24h = new Date(now);
+        last24h.setDate(last24h.getDate() - 1);
+
+        const last7d = new Date(now);
+        last7d.setDate(last7d.getDate() - 7);
+
+        const last30d = new Date(now);
+        last30d.setDate(last30d.getDate() - 30);
+
+        try {
+            const count24h = await Reservation.countDocuments({createdAt: {$gte: last24h}});
+            const count7d = await Reservation.countDocuments({createdAt: {$gte: last7d}});
+            const count30d = await Reservation.countDocuments({createdAt: {$gte: last30d}});
+            
+            const result = {
+                reservations24Hours: count24h,
+                reservations7Days: count7d,
+                reservations30Days: count30d
+            };
+
+            return res.json(result);
+        } catch (error) {
+            return res.status(500).json(error);
+        }
+    }
 };

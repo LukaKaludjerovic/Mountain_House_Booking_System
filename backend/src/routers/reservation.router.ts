@@ -9,5 +9,6 @@ ReservationRouter.route("/getAllOwner/:username").get((req, res) => new Reservat
 ReservationRouter.route("/cancel/:id").put((req, res) => new ReservationController().cancelReservation(req, res));
 ReservationRouter.route("/accept/:id").put((req, res) => new ReservationController().acceptReservation(req, res));
 ReservationRouter.route("/decline/:id").put((req, res) => new ReservationController().declineReservation(req, res));
+ReservationRouter.route("/number").get((req, res) => new ReservationController().getNumber(req, res));
 
 export default ReservationRouter;

@@ -38,4 +38,8 @@ export class ReservationService {
 
     return this.http.put<Reservation>(`${this.baseUrl}/decline/${id}`, data);
   }
+
+  getNumberOfReservations(){
+    return this.http.get<any>(`${this.baseUrl}/number`);
+  }
 }

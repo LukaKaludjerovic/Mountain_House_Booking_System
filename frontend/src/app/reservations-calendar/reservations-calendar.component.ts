@@ -27,7 +27,7 @@ export class ReservationsCalendarComponent implements OnInit{
           initialView: 'dayGridMonth',
           plugins: [dayGridPlugin],
           events: this.reservations.map(r => ({
-            title: `${r.houseName}`,
+            title: `${r.house.name}`,
             start: r.startDate,
             end: r.endDate,
             allDay: true,

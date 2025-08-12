@@ -1,60 +1,69 @@
 <div id="my-reservations-container">
-    <h1>Future reservations</h1>
+    <div>
+        <h1>Future reservations</h1>
 
-    @if (this.futureReservations.length) {
-        <table>
-            <tr>
-                <th>Start date</th>
-                <th>End date</th>
-                <th>House name</th>
-                <th>House location</th>
-            </tr>
-            @for (reservation of this.futureReservations; track $index) {
+        @if (this.futureReservations.length) {
+            <table>
                 <tr>
-                    <td>{{reservation.startDate | date: "yyyy-MM-dd"}}</td>
-                    <td>{{reservation.endDate | date: "yyyy-MM-dd"}}</td>
-                    <td>{{reservation.houseName}}</td>
-                    <td>{{reservation.housePlace}}</td>
-                    <td>
-                        @if (this.canBeCancelled(reservation)) {
-                            <button (click)="cancel(reservation)">
-                                Cancel
-                            </button>
-                        }
-                    </td>
+                    <th>Start date</th>
+                    <th>End date</th>
+                    <th>House name</th>
+                    <th>House location</th>
                 </tr>
-            }
-        </table>
-    }
-    @else {
-        <h3>You don't have any pending reservations</h3>
-    }
+                @for (reservation of this.futureReservations; track $index) {
+                    <tr [class]="{'pending': reservation.status == 'created'}">
+                        <td>{{reservation.startDate | date: "yyyy-MM-dd"}}</td>
+                        <td>{{reservation.endDate | date: "yyyy-MM-dd"}}</td>
+                        <td>{{reservation.house.name}}</td>
+                        <td>{{reservation.house.place}}</td>
+                        <td>
+                            @if (reservation.status == "created") {
+                                Pending
+                            }
+                            @else {
+                                @if (this.canBeCancelled(reservation)) {
+                                    <button (click)="cancel(reservation)">
+                                        Cancel
+                                    </button>
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+            </table>
+        }
+        @else {
+            <h3>You don't have any pending reservations</h3>
+        }
+    </div>
 
-    <h1>Past reservations</h1>
+    <div>
+        <h1>Past reservations</h1>
 
-    @if (this.pastReservations.length) {
-        <table>
-            <tr>
-                <th>Start date</th>
-                <th>End date</th>
-                <th>House name</th>
-                <th>House location</th>
-                <th>Comment</th>
-                <th>Rating</th>
-            </tr>
-            @for (reservation of this.pastReservations; track $index) {
+        @if (this.pastReservations.length) {
+            <table>
                 <tr>
-                    <td>{{reservation.startDate | date: "yyyy-MM-dd"}}</td>
-                    <td>{{reservation.endDate | date: "yyyy-MM-dd"}}</td>
-                    <td>{{reservation.houseName}}</td>
-                    <td>{{reservation.housePlace}}</td>
-                    <td></td>
-                    <td></td>
+                    <th>Start date</th>
+                    <th>End date</th>
+                    <th>House name</th>
+                    <th>House location</th>
+                    <th>Comment</th>
+                    <th>Rating</th>
                 </tr>
-            }
-        </table>
-    }
-    @else {
-        <h3>You don't have any past reservations</h3>
-    }
+                @for (reservation of this.pastReservations; track $index) {
+                    <tr>
+                        <td>{{reservation.startDate | date: "yyyy-MM-dd"}}</td>
+                        <td>{{reservation.endDate | date: "yyyy-MM-dd"}}</td>
+                        <td>{{reservation.house.name}}</td>
+                        <td>{{reservation.house.place}}</td>
+                        <td>N/A</td>
+                        <td>N/A</td>
+                    </tr>
+                }
+            </table>
+        }
+        @else {
+            <h3>You don't have any past reservations</h3>
+        }
+    </div>
 </div>

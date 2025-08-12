@@ -17,9 +17,17 @@ export class ReservationsComponent implements OnInit{
       return;
     }
 
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
     this.reservationService.getReservationsForOwner(username).subscribe({
       next: reservations => {
         this.reservations = reservations
+          .filter(r => {
+            const start = new Date(r.startDate);
+            start.setHours(0, 0, 0, 0);
+            return start >= today;
+          })
           .filter(r => r.status == "created")
           .sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime());
       }

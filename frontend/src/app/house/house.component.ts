@@ -132,15 +132,15 @@ export class HouseComponent implements OnInit{
       return;
     }
 
-    this.reservation.houseId = this.house.id;
-    this.reservation.houseName = this.house.name;
-    this.reservation.housePlace = this.house.place;
-    this.reservation.houseOwner = this.house.owner;
+    this.reservation.house.id = this.house.id;
+    this.reservation.house.name = this.house.name;
+    this.reservation.house.place = this.house.place;
+    this.reservation.house.owner = this.house.owner;
     this.reservation.owner = this.user.username;
     
     this.reservationService.createReservation(this.reservation).subscribe({
       next: reservation => {
-        alert("Reservation successful");
+        alert("Reservation is pending approval. Your credit card will be charged only after owner accepts your reservation.");
         window.close();
       },
       error: error => {

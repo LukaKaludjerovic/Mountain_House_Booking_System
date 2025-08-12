@@ -1,10 +1,12 @@
 export class Reservation {
     id: string = "";
     owner: string = "";
-    houseId: string = "";
-    houseName: string = "";
-    housePlace: string = "";
-    houseOwner: string = "";
+    house: {id: string, name: string, place: string, owner: string} = {
+        id: "",
+        name: "",
+        place: "",
+        owner: ""
+    };
     startDate: Date = new Date();
     endDate: Date = new Date();
     numberOfAdults: number = 0;
@@ -13,4 +15,5 @@ export class Reservation {
     additionalRequests: string = "";
     status: string = "";
     reason: string = "";
+    createdAt: Date = new Date();
 };

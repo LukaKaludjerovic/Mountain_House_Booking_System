@@ -26,7 +26,9 @@ export class MyReservationsComponent implements OnInit{
           const start = new Date(r.startDate);
           start.setHours(0, 0, 0, 0);
           return start >= today;
-        });
+        })
+        .sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime());
+
         this.pastReservations = reservations
           .filter(r => {
             const start = new Date(r.startDate);
