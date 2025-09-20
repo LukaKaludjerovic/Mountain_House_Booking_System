@@ -106,7 +106,7 @@ export class HouseComponent implements OnInit{
       return;
     }
 
-    if (this.reservation.numberOfAdults + this.reservation.numberOfChildren == 0){
+    if (this.reservation.numberOfAdults + this.reservation.numberOfChildren <= 0){
       this.errorMessage = "At least one guest is mandatory";
       return;
     }
